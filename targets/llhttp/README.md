@@ -2,8 +2,10 @@
 
 `framer.c` parses a byte stream of HTTP/1.x requests with llhttp (strict,
 default settings) and prints how it framed them as one JSON object: the
-complete messages (method, target, headers, body length), the parse error
-with its offset, and whether a limit truncated the record. It is the
+complete messages (method, target, headers, chunked trailers, body length),
+the parse error with its offset, how many bytes llhttp consumed (less than
+the input after an error or an upgrade/CONNECT request, whose remaining
+bytes are tunnel data), and whether a limit truncated the record. It is the
 smallest piece of the differential oracle in SPEC §5.2: the same stream fed
 to two builds, or to two implementations, shows where they disagree.
 

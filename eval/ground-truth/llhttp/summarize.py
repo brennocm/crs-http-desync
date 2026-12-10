@@ -10,13 +10,19 @@ def framing(rec: dict) -> dict:
             {
                 "method": m["method"],
                 "target": m["target"],
+                "headers": m["headers"],
+                "trailers": m.get("trailers", []),
                 "body_len": m["body_len"],
                 "chunked": bool(m["chunked"]),
+                "upgrade": bool(m["upgrade"]),
             }
             for m in rec["messages"]
         ],
         "error": rec["error"]["name"] if rec["error"] else None,
         "error_offset": rec["error"]["offset"] if rec["error"] else None,
+        "consumed": rec.get("consumed"),
+        "input_len": rec.get("input_len"),
+        "incomplete": bool(rec.get("incomplete", 0)),
         "truncated": bool(rec.get("truncated", 0)),
     }
 

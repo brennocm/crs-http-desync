@@ -17,13 +17,24 @@ mkdir -p "$OUT/bin"
 # Cached binaries are reused only if they were built from the same adapter.
 STAMP="$(cat "$REPO_ROOT/targets/llhttp/framer.c" "$REPO_ROOT/targets/llhttp/build_adapter.sh" | sha256sum | cut -c1-16)"
 WORK="$(mktemp -d)"
-trap 'for w in "$WORK"/*/; do git -C "$LLHTTP" worktree remove --force "$w" 2>/dev/null || true; done; rm -rf "$WORK"' EXIT
+cleanup() {
+  local w
+  for w in "$WORK"/*/; do
+    [ -d "$w" ] && git -C "$LLHTTP" worktree remove --force "$w" 2>/dev/null || true
+  done
+  rm -rf "$WORK"
+  git -C "$LLHTTP" worktree prune
+}
+trap cleanup EXIT
 
 build() { # <commit> <name>
   local commit="$1" name="$2"
-  if [ -x "$OUT/bin/framer-$name" ] && [ "$(cat "$OUT/bin/framer-$name.stamp" 2>/dev/null)" = "$STAMP" ]; then
+  # The cache key is the adapter stamp plus the commit: "head" moves with the clone.
+  if [ -x "$OUT/bin/framer-$name" ] && [ "$(cat "$OUT/bin/framer-$name.stamp" 2>/dev/null)" = "$STAMP" ] \
+    && [ "$(cat "$OUT/bin/framer-$name.commit" 2>/dev/null)" = "$commit" ]; then
     return 0
   fi
+  rm -f "$OUT/bin/framer-$name" "$OUT/bin/framer-$name".*
   git -C "$LLHTTP" worktree add -q --detach "$WORK/$name" "$commit"
   # Source is mounted read-only and copied, so the container never writes
   # root-owned files into the host checkout.

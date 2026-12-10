@@ -6,10 +6,16 @@
  * prints one JSON object on stdout:
  *
  *   {"impl":"llhttp","messages":[{"method":..,"target":..,"headers":[[k,v],..],
- *    "body_len":N,"body_hex":"..","chunked":0|1,"upgrade":0|1}],
+ *    "trailers":[[k,v],..],"body_len":N,"body_hex":"..","chunked":0|1,
+ *    "upgrade":0|1}],
  *    "error":null|{"code":N,"name":"..","reason":"..","offset":N},
- *    "incomplete":0|1,"truncated":0|1}
+ *    "consumed":N,"input_len":N,"incomplete":0|1,"truncated":0|1}
  *
+ * Only complete messages are listed. "trailers" holds the fields after a
+ * chunked body, kept apart from the header section. "consumed" is the number
+ * of bytes llhttp parsed: input_len when it read everything, the error
+ * offset on an error, and the end of the upgrade/CONNECT request when it
+ * stopped there (the bytes after it are tunnel data llhttp does not parse).
  * body_len is the full body length; body_hex holds at most MAX_BODY bytes.
  * "truncated" is 1 when any field, header list, body copy or message list
  * hit its limit, so a consumer never mistakes a cut record for the parse.
@@ -44,6 +50,8 @@ typedef struct {
   size_t target_len;
   header_t headers[MAX_HDRS];
   size_t nheaders;
+  size_t nhead; /* fields in the header section; the rest are trailers */
+  int headers_done;
   unsigned char body[MAX_BODY];
   size_t body_len; /* bytes stored in body */
   size_t body_total; /* bytes seen by on_body */
@@ -90,6 +98,8 @@ static int on_message_begin(llhttp_t *p) {
   m->method[0] = '\0';
   m->target_len = 0;
   m->nheaders = 0;
+  m->nhead = 0;
+  m->headers_done = 0;
   m->body_len = 0;
   m->body_total = 0;
   m->chunked = 0;
@@ -142,7 +152,12 @@ static int on_header_value(llhttp_t *p, const char *at, size_t n) {
 
 static int on_headers_complete(llhttp_t *p) {
   msg_t *m = active();
+  /* Trailer fields after a chunked body always start a new entry. */
+  last_was_value = 1;
+  skip_header = 0;
   if (!m) return 0;
+  m->nhead = m->nheaders;
+  m->headers_done = 1;
   snprintf(m->method, sizeof(m->method), "%s",
            llhttp_method_name((llhttp_method_t)p->method));
   m->chunked = (p->flags & F_CHUNKED) ? 1 : 0;
@@ -246,6 +261,7 @@ int main(int argc, char **argv) {
     const char *pos = llhttp_get_error_pos(&parser);
     offset = pos ? (long)(pos - data) : -1;
   }
+  long consumed = err == HPE_OK ? (long)len : offset;
 
   printf("{\"impl\":\"llhttp\",\"messages\":[");
   size_t printed = 0;
@@ -258,8 +274,18 @@ int main(int argc, char **argv) {
     printf(",\"target\":");
     json_str(m->target, m->target_len);
     printf(",\"headers\":[");
-    for (size_t h = 0; h < m->nheaders; h++) {
+    size_t nhead = m->headers_done ? m->nhead : m->nheaders;
+    for (size_t h = 0; h < nhead; h++) {
       if (h) putchar(',');
+      putchar('[');
+      json_str(m->headers[h].name, m->headers[h].name_len);
+      putchar(',');
+      json_str(m->headers[h].value, m->headers[h].value_len);
+      putchar(']');
+    }
+    printf("],\"trailers\":[");
+    for (size_t h = nhead; h < m->nheaders; h++) {
+      if (h > nhead) putchar(',');
       putchar('[');
       json_str(m->headers[h].name, m->headers[h].name_len);
       putchar(',');
@@ -283,6 +309,7 @@ int main(int argc, char **argv) {
     printf(",\"offset\":%ld}", offset);
   }
   int incomplete = (nmsgs > 0 && !dropped_msgs && !msgs[nmsgs - 1]->complete) ? 1 : 0;
+  printf(",\"consumed\":%ld,\"input_len\":%zu", consumed, len);
   printf(",\"incomplete\":%d,\"truncated\":%d}\n", incomplete, truncated);
   for (size_t i = 0; i < nmsgs; i++) free(msgs[i]);
   free(data);
