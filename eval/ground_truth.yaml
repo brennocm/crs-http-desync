@@ -17,7 +17,7 @@ entries:
     summary: LF without CR accepted as the end of a header line
     affected: "<2.1.5, >=6.0.0 <6.0.7"
     affected_source: NVD CPE (llhttp), GHSA-q5vx-44v4-gch4
-    fix_commit: 4b9b57d     # "Chunked transfer encoding (#161)", first tag v6.0.7
+    fix_commit: 4b9b57d     # "Chunked transfer encoding (#161)", first release 6.0.7 (bump f84c4de; the v6.0.7 tag is on the release branch)
     fix_commit_2x: cc6b967  # "Strict transfer encoding 2.1 (#162)", tag v2.1.5
     vuln_commit: 75b4512
     class: C2

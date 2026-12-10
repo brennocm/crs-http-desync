@@ -20,15 +20,19 @@ in them matter most:
    see these bugs**. Static scanners rarely model them either, because the
    bug only exists in the relation between two programs.
 
-Class 2 is the gap this CRS targets. It matches the open design question of
-the OSS-CRS mentorship ([program description](TODO-link-to-the-mentorship-listing)):
-narrow bug-finding to one domain ("NGINX and proxies") and systematize the
-gaps of current code scanning and of AI-generated analysis.
+Class 2 is the gap this CRS targets. It answers the open design question of
+the [OSS-CRS mentorship](https://mentorship.linuxfoundation.org/programs/d2a8ede8-0b4e-485d-aaae-6c15a33cdb00)
+(OpenSSF, Winter 2027, 18 January to 9 April 2027): narrow bug-finding to
+"a specific domain of projects (e.g. NGINX and proxies)" to systemize "gaps
+in current code scanning capabilities". Of the two directions the program
+offers, this CRS takes bug-finding; remediation is a stretch goal (§11).
 
-Recent advisories confirm the class is still live, including HTTP/3 parser
-desynchronization in HAProxy, origin connection reuse in Apache Traffic
-Server, and chunk-extension parsing differences between front-end and
-back-end servers. The ground-truth set (§7.2) is built from these.
+The class is still live: the ground-truth set (§7.2) has llhttp CVEs from
+2022 to 2024, an httpd `mod_proxy` request-splitting CVE and HAProxy
+header-parsing advisories, including a probable HTTP/3 one (CVE-2024-53008).
+Recent reports of origin connection reuse in Apache Traffic Server and of
+chunk-extension parsing differences between front-end and back-end servers
+are candidates for the weeks 1–2 extension of that set.
 
 ## 2. Goals
 
@@ -370,7 +374,9 @@ write-up: a finding still under coordinated disclosure appears there only
 as a count and a class, with details added after the fix or the deadline.
 
 E2 answers the program's requirement directly: "develop a CRS that
-finds/fixes those vulnerabilities better than a baseline agent".
+finds/fixes those vulnerabilities better than a baseline agent". E1–E3 run
+on the ground-truth dataset of §7.2; the program also asks for evaluation
+against existing datasets, which is open question 5 (§14).
 
 ### 7.4 Reporting
 
@@ -512,3 +518,6 @@ oracle, the verifier and E1–E3 are not cut.
   only in docs.
 - Whether OSS-CRS should model multi-binary topologies (proxy + backend)
   natively, or keep them inside one CRS container as here.
+- Which existing datasets to evaluate on besides §7.2, as the program asks:
+  a benchmark the OSS-CRS maintainers use, if one covers HTTP projects, or
+  OSS-Fuzz issues on the Tier A and B projects.
