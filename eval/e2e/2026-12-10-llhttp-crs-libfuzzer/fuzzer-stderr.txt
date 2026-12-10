@@ -1,0 +1,206 @@
+Usage:
+
+To run fuzzing pass 0 or more directories.
+/out/fuzz_parser [-flag1=val1 [-flag2=val2 ...] ] [dir1 [dir2 ...] ]
+
+To run individual tests without fuzzing pass 1 or more files:
+/out/fuzz_parser [-flag1=val1 [-flag2=val2 ...] ] file1 [file2 ...]
+
+Flags: (strictly in form -flag=value)
+ verbosity                           	1	Verbosity level.
+ seed                                	0	Random seed. If 0, seed is generated.
+ runs                                	-1	Number of individual test runs (-1 for infinite runs).
+ max_len                             	0	Maximum length of the test input. Contents of corpus files are going to be truncated to this value. If 0, libFuzzer tries to guess a good value based on the corpus and reports it.
+ len_control                         	100	Try generating small inputs first, then try larger inputs over time.  Specifies the rate at which the length limit is increased (smaller == faster).  If 0, immediately try inputs with size up to max_len. Default value is 0, if LLVMFuzzerCustomMutator is used.
+ seed_inputs                         	0	A comma-separated list of input files to use as an additional seed corpus. Alternatively, an "@" followed by the name of a file containing the comma-separated list.
+ keep_seed                           	0	If 1, keep seed inputs in the corpus even if they do not produce new coverage. When used with |reduce_inputs==1|, the seed inputs will never be reduced. This option can be useful when seeds arenot properly formed for the fuzz target but still have useful snippets.
+ cross_over                          	1	If 1, cross over inputs.
+ cross_over_uniform_dist             	0	Experimental. If 1, use a uniform probability distribution when choosing inputs to cross over with. Some of the inputs in the corpus may never get chosen for mutation depending on the input mutation scheduling policy. With this flag, all inputs, regardless of the input mutation scheduling policy, can be chosen as an input to cross over with. This can be particularly useful with |keep_seed==1|; all the initial seed inputs, even though they do not increase coverage because they are not properly formed, will still be chosen as an input to cross over with.
+ mutate_depth                        	5	Apply this number of consecutive mutations to each input.
+ reduce_depth                        	0	Experimental/internal. Reduce depth if mutations lose unique features
+ shuffle                             	1	Shuffle inputs at startup
+ prefer_small                        	1	If 1, always prefer smaller inputs during the corpus shuffle.
+ timeout                             	1200	Timeout in seconds (if positive). If one unit runs more than this number of seconds the process will abort.
+ error_exitcode                      	77	When libFuzzer itself reports a bug this exit code will be used.
+ timeout_exitcode                    	70	When libFuzzer reports a timeout this exit code will be used.
+ max_total_time                      	0	If positive, indicates the maximal total time in seconds to run the fuzzer.
+ help                                	0	Print help.
+ fork                                	0	Experimental mode where fuzzing happens in a subprocess
+ fork_corpus_groups                  	0	For fork mode, enable the corpus-group strategy, The main corpus will be grouped according to size, and each sub-process will randomly select seeds from different groups as the sub-corpus.
+ ignore_timeouts                     	1	Ignore timeouts in fork mode
+ ignore_ooms                         	1	Ignore OOMs in fork mode
+ ignore_crashes                      	0	Ignore crashes in fork mode
+ merge                               	0	If 1, the 2-nd, 3-rd, etc corpora will be merged into the 1-st corpus. Only interesting units will be taken. This flag can be used to minimize a corpus.
+ set_cover_merge                     	0	If 1, the 2-nd, 3-rd, etc corpora will be merged into the 1-st corpus. Same as the 'merge' flag, but uses the standard greedy algorithm for the set cover problem to compute an approximation of the minimum set of testcases that provide the same coverage as the initial corpora
+ stop_file                           	0	Stop fuzzing ASAP if this file exists
+ merge_control_file                  	0	Specify a control file used for the merge process. If a merge process gets killed it tries to leave this file in a state suitable for resuming the merge. By default a temporary file will be used.The same file can be used for multistep merge process.
+ minimize_crash                      	0	If 1, minimizes the provided crash input. Use with -runs=N or -max_total_time=N to limit the number attempts. Use with -exact_artifact_path to specify the output. Combine with ASAN_OPTIONS=dedup_token_length=3 (or similar) to ensure that the minimized input triggers the same crash.
+ cleanse_crash                       	0	If 1, tries to cleanse the provided crash input to make it contain fewer original bytes. Use with -exact_artifact_path to specify the output.
+ mutation_graph_file                 	0	Saves a graph (in DOT format) to mutation_graph_file. The graph contains a vertex for each input that has unique coverage; directed edges are provided between parents and children where the child has unique coverage, and are recorded with the type of mutation that caused the child.
+ use_counters                        	1	Use coverage counters
+ use_memmem                          	1	Use hints from intercepting memmem, strstr, etc
+ use_value_profile                   	0	Experimental. Use value profile to guide fuzzing.
+ use_cmp                             	1	Use CMP traces to guide mutations
+ shrink                              	0	Experimental. Try to shrink corpus inputs.
+ reduce_inputs                       	1	Try to reduce the size of inputs while preserving their full feature sets
+ jobs                                	0	Number of jobs to run. If jobs >= 1 we spawn this number of jobs in separate worker processes with stdout/stderr redirected to fuzz-JOB.log.
+ workers                             	0	Number of simultaneous worker processes to run the jobs. If zero, "min(jobs,NumberOfCpuCores()/2)" is used.
+ reload                              	1	Reload the main corpus every <N> seconds to get new units discovered by other processes. If 0, disabled
+ report_slow_units                   	10	Report slowest units if they run for more than this number of seconds.
+ only_ascii                          	0	If 1, generate only ASCII (isprint+isspace) inputs.
+ dict                                	0	Experimental. Use the dictionary file.
+ artifact_prefix                     	0	Write fuzzing artifacts (crash, timeout, or slow inputs) as $(artifact_prefix)file
+ exact_artifact_path                 	0	Write the single artifact on failure (crash, timeout) as $(exact_artifact_path). This overrides -artifact_prefix and will not use checksum in the file name. Do not use the same path for several parallel processes.
+ print_pcs                           	0	If 1, print out newly covered PCs.
+ print_funcs                         	2	If >=1, print out at most this number of newly covered functions.
+ print_final_stats                   	0	If 1, print statistics at exit.
+ print_corpus_stats                  	0	If 1, print statistics on corpus elements at exit.
+ print_coverage                      	0	If 1, print coverage information as text at exit.
+ print_full_coverage                 	0	If 1, print full coverage information (all branches) as text at exit.
+ dump_coverage                       	0	Deprecated.
+ handle_segv                         	1	If 1, try to intercept SIGSEGV.
+ handle_bus                          	1	If 1, try to intercept SIGBUS.
+ handle_abrt                         	1	If 1, try to intercept SIGABRT.
+ handle_ill                          	1	If 1, try to intercept SIGILL.
+ handle_fpe                          	1	If 1, try to intercept SIGFPE.
+ handle_int                          	1	If 1, try to intercept SIGINT.
+ handle_term                         	1	If 1, try to intercept SIGTERM.
+ handle_trap                         	1	If 1, try to intercept SIGTRAP.
+ handle_xfsz                         	1	If 1, try to intercept SIGXFSZ.
+ handle_usr1                         	1	If 1, try to intercept SIGUSR1.
+ handle_usr2                         	1	If 1, try to intercept SIGUSR2.
+ handle_winexcept                    	1	If 1, try to intercept uncaught Windows Visual C++ Exceptions.
+ close_fd_mask                       	0	If 1, close stdout at startup; if 2, close stderr; if 3, close both. Be careful, this will also close e.g. stderr of asan.
+ detect_leaks                        	1	If 1, and if LeakSanitizer is enabled try to detect memory leaks during fuzzing (i.e. not only at shut down).
+ purge_allocator_interval            	1	Purge allocator caches and quarantines every <N> seconds. When rss_limit_mb is specified (>0), purging starts when RSS exceeds 50% of rss_limit_mb. Pass purge_allocator_interval=-1 to disable this functionality.
+ trace_malloc                        	0	If >= 1 will print all mallocs/frees. If >= 2 will also print stack traces.
+ rss_limit_mb                        	2048	If non-zero, the fuzzer will exit upon reaching this limit of RSS memory usage.
+ malloc_limit_mb                     	0	If non-zero, the fuzzer will exit if the target tries to allocate this number of Mb with one malloc call. If zero (default) same limit as rss_limit_mb is applied.
+ exit_on_src_pos                     	0	Exit if a newly found PC originates from the given source location. Example: -exit_on_src_pos=foo.cc:123. Used primarily for testing libFuzzer itself.
+ exit_on_item                        	0	Exit if an item with a given sha1 sum was added to the corpus. Used primarily for testing libFuzzer itself.
+ ignore_remaining_args               	0	If 1, ignore all arguments passed after this one. Useful for fuzzers that need to do their own argument parsing.
+ focus_function                      	0	Experimental. Fuzzing will focus on inputs that trigger calls to this function. If -focus_function=auto and -data_flow_trace is used, libFuzzer will choose the focus functions automatically. Disables -entropic when specified.
+ entropic                            	1	Enables entropic power schedule.
+ entropic_feature_frequency_threshold	255	Experimental. If entropic is enabled, all features which are observed less often than the specified value are considered as rare.
+ entropic_number_of_rarest_features  	100	Experimental. If entropic is enabled, we keep track of the frequencies only for the Top-X least abundant features (union features that are considered as rare).
+ entropic_scale_per_exec_time        	0	Experimental. If 1, the Entropic power schedule gets scaled based on the input execution time. Inputs with lower execution time get scheduled more (up to 30x). Note that, if 1, fuzzer stops from being deterministic even if a non-zero random seed is given.
+ analyze_dict                        	0	Experimental
+ use_clang_coverage                  	0	Deprecated; don't use
+ data_flow_trace                     	0	Experimental: use the data flow trace
+ collect_data_flow                   	0	Experimental: collect the data flow trace
+ create_missing_dirs                 	0	Automatically attempt to create directories for arguments that would normally expect them to already exist (i.e. artifact_prefix, exact_artifact_path, features_dir, corpus)
+
+Flags starting with '--' will be ignored and will be passed verbatim to subprocesses.
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2954681154
+INFO: Loaded 1 modules   (3572 inline 8-bit counters): 3572 [0x55f76f874b30, 0x55f76f875924), 
+INFO: Loaded 1 PC tables (3572 PCs): 3572 [0x55f76f875928,0x55f76f883868), 
+INFO: -fork=3: fuzzing in separate process(s)
+INFO: -fork=3: 0 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork34.dir
+#397238: cov: 0 ft: 0 corp: 0 exec/s: 198619 oom/timeout/crash: 0/0/0 time: 2s job: 1 dft_time: 0
+  NEW_FUNC: 0x55f76f833d40 in LLVMFuzzerTestOneInput /src/llhttp/./test/fuzzers/fuzz_parser.c:8
+  NEW_FUNC: 0x55f76f83410c in llhttp_init /src/llhttp/src/native/api.c:34
+  NEW_FUNC: 0x55f76f834462 in llhttp_execute /src/llhttp/src/native/api.c:145
+  NEW_FUNC: 0x55f76f83453d in llhttp_settings_init /src/llhttp/src/native/api.c:161
+  NEW_FUNC: 0x55f76f83523d in llhttp_set_lenient_headers /src/llhttp/src/native/api.c:268
+  NEW_FUNC: 0x55f76f8352c5 in llhttp_set_lenient_chunked_length /src/llhttp/src/native/api.c:277
+  NEW_FUNC: 0x55f76f83534d in llhttp_set_lenient_keep_alive /src/llhttp/src/native/api.c:286
+  NEW_FUNC: 0x55f76f83581b in llhttp__on_message_begin /src/llhttp/src/native/api.c:361
+  NEW_FUNC: 0x55f76f8358ae in llhttp__on_protocol /src/llhttp/src/native/api.c:368
+  NEW_FUNC: 0x55f76f8359b1 in llhttp__on_protocol_complete /src/llhttp/src/native/api.c:375
+  NEW_FUNC: 0x55f76f835d7c in llhttp__on_method /src/llhttp/src/native/api.c:410
+  NEW_FUNC: 0x55f76f835e7f in llhttp__on_method_complete /src/llhttp/src/native/api.c:417
+  NEW_FUNC: 0x55f76f837c47 in llhttp__internal_init /src/llhttp/build/c/llhttp.c:1217
+  NEW_FUNC: 0x55f76f84de42 in llhttp__internal_execute_sse42 /src/llhttp/build/c/llhttp.c:10423
+  NEW_FUNC: 0x55f76f84e089 in llhttp__internal__run_sse42 /src/llhttp/build/c/llhttp.c:1226
+  NEW_FUNC: 0x55f76f8625b3 in llparse__match_sequence_id /src/llhttp/build/c/llhttp.c:315
+#931346: cov: 249 ft: 273 corp: 153 exec/s: 178036 oom/timeout/crash: 0/0/0 time: 3s job: 2 dft_time: 0
+  NEW_FUNC: 0x55f76f833d30 in handle_on_message_complete /src/llhttp/./test/fuzzers/fuzz_parser.c:6
+  NEW_FUNC: 0x55f76f835a48 in llhttp__on_url /src/llhttp/src/native/api.c:382
+  NEW_FUNC: 0x55f76f835b4b in llhttp__on_url_complete /src/llhttp/src/native/api.c:389
+  NEW_FUNC: 0x55f76f8360b3 in llhttp__on_header_field /src/llhttp/src/native/api.c:438
+  NEW_FUNC: 0x55f76f8361b6 in llhttp__on_header_field_complete /src/llhttp/src/native/api.c:445
+  NEW_FUNC: 0x55f76f836250 in llhttp__on_header_value /src/llhttp/src/native/api.c:452
+  NEW_FUNC: 0x55f76f836353 in llhttp__on_header_value_complete /src/llhttp/src/native/api.c:459
+  NEW_FUNC: 0x55f76f8363ed in llhttp__on_headers_complete /src/llhttp/src/native/api.c:466
+  NEW_FUNC: 0x55f76f836484 in llhttp__on_message_complete /src/llhttp/src/native/api.c:473
+  NEW_FUNC: 0x55f76f836a8c in llhttp__on_reset /src/llhttp/src/native/api.c:529
+  NEW_FUNC: 0x55f76f84c460 in llhttp__before_headers_complete /src/llhttp/src/native/http.c:12
+  NEW_FUNC: 0x55f76f84c5df in llhttp__after_headers_complete /src/llhttp/src/native/http.c:38
+  NEW_FUNC: 0x55f76f84cb10 in llhttp_message_needs_eof /src/llhttp/src/native/http.c:129
+  NEW_FUNC: 0x55f76f84ccd1 in llhttp__after_message_complete /src/llhttp/src/native/http.c:117
+  NEW_FUNC: 0x55f76f84cd56 in llhttp_should_keep_alive /src/llhttp/src/native/http.c:156
+  NEW_FUNC: 0x55f76f8621ee in llparse__match_sequence_to_lower /src/llhttp/build/c/llhttp.c:251
+#1689996: cov: 498 ft: 817 corp: 361 exec/s: 189662 oom/timeout/crash: 0/0/0 time: 4s job: 3 dft_time: 0
+#2521586: cov: 532 ft: 851 corp: 388 exec/s: 166318 oom/timeout/crash: 0/0/0 time: 7s job: 4 dft_time: 0
+#3385668: cov: 555 ft: 882 corp: 416 exec/s: 144013 oom/timeout/crash: 0/0/0 time: 9s job: 5 dft_time: 0
+#4374771: cov: 599 ft: 1240 corp: 520 exec/s: 141300 oom/timeout/crash: 0/0/0 time: 11s job: 6 dft_time: 0
+#4568416: cov: 601 ft: 1287 corp: 548 exec/s: 0 oom/timeout/crash: 0/0/0 time: 10s job: 9 dft_time: 0
+#5968105: cov: 601 ft: 1289 corp: 550 exec/s: 174961 oom/timeout/crash: 0/0/0 time: 15s job: 7 dft_time: 0
+  NEW_FUNC: 0x55f76f835f16 in llhttp__on_version /src/llhttp/src/native/api.c:424
+#7577410: cov: 614 ft: 1317 corp: 567 exec/s: 178811 oom/timeout/crash: 0/0/0 time: 18s job: 8 dft_time: 0
+#9018915: cov: 615 ft: 1498 corp: 578 exec/s: 131045 oom/timeout/crash: 0/0/0 time: 21s job: 10 dft_time: 0
+#10747649: cov: 625 ft: 1511 corp: 586 exec/s: 144061 oom/timeout/crash: 0/0/0 time: 27s job: 11 dft_time: 0
+#12437267: cov: 626 ft: 1512 corp: 587 exec/s: 129970 oom/timeout/crash: 0/0/0 time: 31s job: 12 dft_time: 0
+#14538150: cov: 638 ft: 1582 corp: 623 exec/s: 150063 oom/timeout/crash: 0/0/0 time: 35s job: 13 dft_time: 0
+  NEW_FUNC: 0x55f76f835be2 in llhttp__on_status /src/llhttp/src/native/api.c:396
+  NEW_FUNC: 0x55f76f835ce5 in llhttp__on_status_complete /src/llhttp/src/native/api.c:403
+  NEW_FUNC: 0x55f76f836019 in llhttp__on_version_complete /src/llhttp/src/native/api.c:431
+  NEW_FUNC: 0x55f76f83651b in llhttp__on_body /src/llhttp/src/native/api.c:480
+#16988331: cov: 706 ft: 1661 corp: 664 exec/s: 163345 oom/timeout/crash: 0/0/0 time: 43s job: 14 dft_time: 0
+#19770890: cov: 708 ft: 1757 corp: 686 exec/s: 173909 oom/timeout/crash: 0/0/0 time: 48s job: 15 dft_time: 0
+#22756233: cov: 708 ft: 1762 corp: 690 exec/s: 175608 oom/timeout/crash: 0/0/0 time: 52s job: 16 dft_time: 0
+#25356501: cov: 711 ft: 1772 corp: 697 exec/s: 144459 oom/timeout/crash: 0/0/0 time: 61s job: 17 dft_time: 0
+#27916762: cov: 711 ft: 1778 corp: 701 exec/s: 134750 oom/timeout/crash: 0/0/0 time: 67s job: 18 dft_time: 0
+#27949838: cov: 720 ft: 1965 corp: 719 exec/s: 0 oom/timeout/crash: 0/0/0 time: 65s job: 21 dft_time: 0
+#31116072: cov: 720 ft: 1965 corp: 719 exec/s: 158311 oom/timeout/crash: 0/0/0 time: 73s job: 19 dft_time: 0
+#34640509: cov: 720 ft: 2022 corp: 742 exec/s: 167830 oom/timeout/crash: 0/0/0 time: 82s job: 20 dft_time: 0
+#37919002: cov: 721 ft: 2023 corp: 743 exec/s: 142543 oom/timeout/crash: 0/0/0 time: 88s job: 22 dft_time: 0
+#41528647: cov: 724 ft: 2083 corp: 762 exec/s: 150401 oom/timeout/crash: 0/0/0 time: 97s job: 23 dft_time: 0
+#45253966: cov: 766 ft: 2168 corp: 800 exec/s: 149012 oom/timeout/crash: 0/0/0 time: 107s job: 24 dft_time: 0
+#48271938: cov: 766 ft: 2193 corp: 815 exec/s: 116075 oom/timeout/crash: 0/0/0 time: 114s job: 25 dft_time: 0
+#52639077: cov: 767 ft: 2229 corp: 818 exec/s: 161745 oom/timeout/crash: 0/0/0 time: 124s job: 26 dft_time: 0
+#56939110: cov: 767 ft: 2251 corp: 828 exec/s: 153572 oom/timeout/crash: 0/0/0 time: 135s job: 27 dft_time: 0
+#61542346: cov: 777 ft: 2266 corp: 841 exec/s: 158732 oom/timeout/crash: 0/0/0 time: 143s job: 28 dft_time: 0
+#65649678: cov: 779 ft: 2291 corp: 854 exec/s: 136911 oom/timeout/crash: 0/0/0 time: 154s job: 29 dft_time: 0
+#70340725: cov: 779 ft: 2294 corp: 857 exec/s: 151324 oom/timeout/crash: 0/0/0 time: 166s job: 30 dft_time: 0
+#74830504: cov: 781 ft: 2298 corp: 860 exec/s: 140305 oom/timeout/crash: 0/0/0 time: 175s job: 31 dft_time: 0
+#74968434: cov: 781 ft: 2298 corp: 860 exec/s: 0 oom/timeout/crash: 0/0/0 time: 174s job: 34 dft_time: 0
+#78982790: cov: 781 ft: 2298 corp: 860 exec/s: 121647 oom/timeout/crash: 0/0/0 time: 187s job: 32 dft_time: 0
+#83198205: cov: 781 ft: 2315 corp: 868 exec/s: 123982 oom/timeout/crash: 0/0/0 time: 201s job: 33 dft_time: 0
+#87256052: cov: 782 ft: 2316 corp: 869 exec/s: 112717 oom/timeout/crash: 0/0/0 time: 210s job: 35 dft_time: 0
+#91243616: cov: 782 ft: 2318 corp: 871 exec/s: 107772 oom/timeout/crash: 0/0/0 time: 225s job: 36 dft_time: 0
+#95638007: cov: 783 ft: 2320 corp: 873 exec/s: 115641 oom/timeout/crash: 0/0/0 time: 239s job: 37 dft_time: 0
+#99713232: cov: 783 ft: 2322 corp: 874 exec/s: 104492 oom/timeout/crash: 0/0/0 time: 249s job: 38 dft_time: 0
+#104154364: cov: 783 ft: 2331 corp: 878 exec/s: 111028 oom/timeout/crash: 0/0/0 time: 265s job: 39 dft_time: 0
+#108349970: cov: 783 ft: 2331 corp: 878 exec/s: 102331 oom/timeout/crash: 0/0/0 time: 280s job: 40 dft_time: 0
+#112970996: cov: 785 ft: 2333 corp: 879 exec/s: 110024 oom/timeout/crash: 0/0/0 time: 292s job: 41 dft_time: 0
+#118032712: cov: 785 ft: 2333 corp: 879 exec/s: 117714 oom/timeout/crash: 0/0/0 time: 308s job: 42 dft_time: 0
+#122935108: cov: 786 ft: 2334 corp: 880 exec/s: 111418 oom/timeout/crash: 0/0/0 time: 324s job: 43 dft_time: 0
+#128268706: cov: 786 ft: 2340 corp: 884 exec/s: 118524 oom/timeout/crash: 0/0/0 time: 337s job: 44 dft_time: 0
+#134365033: cov: 786 ft: 2340 corp: 884 exec/s: 132528 oom/timeout/crash: 0/0/0 time: 354s job: 45 dft_time: 0
+#140003858: cov: 786 ft: 2340 corp: 884 exec/s: 119975 oom/timeout/crash: 0/0/0 time: 371s job: 46 dft_time: 0
+#145176616: cov: 786 ft: 2340 corp: 884 exec/s: 107765 oom/timeout/crash: 0/0/0 time: 385s job: 47 dft_time: 0
+#150645602: cov: 786 ft: 2342 corp: 885 exec/s: 111611 oom/timeout/crash: 0/0/0 time: 403s job: 48 dft_time: 0
+#155706873: cov: 786 ft: 2342 corp: 885 exec/s: 101225 oom/timeout/crash: 0/0/0 time: 421s job: 49 dft_time: 0
+#155779245: cov: 786 ft: 2342 corp: 885 exec/s: 0 oom/timeout/crash: 0/0/0 time: 420s job: 52 dft_time: 0
+#161374471: cov: 786 ft: 2342 corp: 885 exec/s: 109710 oom/timeout/crash: 0/0/0 time: 436s job: 50 dft_time: 0
+#167233648: cov: 786 ft: 2342 corp: 885 exec/s: 112676 oom/timeout/crash: 0/0/0 time: 455s job: 51 dft_time: 0
+#173692763: cov: 786 ft: 2342 corp: 885 exec/s: 119613 oom/timeout/crash: 0/0/0 time: 474s job: 53 dft_time: 0
+#181022618: cov: 787 ft: 2343 corp: 886 exec/s: 133270 oom/timeout/crash: 0/0/0 time: 491s job: 54 dft_time: 0
+#189003808: cov: 787 ft: 2345 corp: 887 exec/s: 142521 oom/timeout/crash: 0/0/0 time: 512s job: 55 dft_time: 0
+#197468991: cov: 787 ft: 2345 corp: 887 exec/s: 148511 oom/timeout/crash: 0/0/0 time: 531s job: 56 dft_time: 0
+#197475818: cov: 788 ft: 2346 corp: 888 exec/s: 0 oom/timeout/crash: 0/0/0 time: 529s job: 59 dft_time: 0
+#204490095: cov: 788 ft: 2346 corp: 888 exec/s: 120935 oom/timeout/crash: 0/0/0 time: 549s job: 57 dft_time: 0
+#211165173: cov: 789 ft: 2347 corp: 889 exec/s: 113136 oom/timeout/crash: 0/0/0 time: 571s job: 58 dft_time: 0
+#218392509: cov: 789 ft: 2347 corp: 889 exec/s: 118480 oom/timeout/crash: 0/0/0 time: 590s job: 60 dft_time: 0
+#225523736: cov: 789 ft: 2347 corp: 889 exec/s: 115019 oom/timeout/crash: 0/0/0 time: 612s job: 61 dft_time: 0
+#232275629: cov: 789 ft: 2347 corp: 889 exec/s: 107172 oom/timeout/crash: 0/0/0 time: 634s job: 62 dft_time: 0
+#239010465: cov: 789 ft: 2347 corp: 889 exec/s: 105231 oom/timeout/crash: 0/0/0 time: 655s job: 63 dft_time: 0
+#246304299: cov: 789 ft: 2347 corp: 889 exec/s: 112212 oom/timeout/crash: 0/0/0 time: 677s job: 64 dft_time: 0
+#254384745: cov: 789 ft: 2347 corp: 889 exec/s: 122431 oom/timeout/crash: 0/0/0 time: 700s job: 65 dft_time: 0
+#262609166: cov: 790 ft: 2348 corp: 890 exec/s: 122752 oom/timeout/crash: 0/0/0 time: 722s job: 66 dft_time: 0
+#262692674: cov: 790 ft: 2348 corp: 890 exec/s: 0 oom/timeout/crash: 0/0/0 time: 721s job: 69 dft_time: 0
+#269831679: cov: 790 ft: 2348 corp: 890 exec/s: 104985 oom/timeout/crash: 0/0/0 time: 745s job: 67 dft_time: 0
+#277121334: cov: 790 ft: 2417 corp: 896 exec/s: 105647 oom/timeout/crash: 0/0/0 time: 769s job: 68 dft_time: 0
+#286065488: cov: 790 ft: 2417 corp: 896 exec/s: 125974 oom/timeout/crash: 0/0/0 time: 792s job: 70 dft_time: 0

@@ -1,0 +1,189 @@
+Init CRS: crs-libfuzzer
+START Git Fetch
+Command: git fetch --recurse-submodules origin main
+CWD: 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/
+../crs_src/crs-libfuzzer
+From https://github.com/Team-Atlanta/crs-libfuzzer
+ * branch            main       -> FETCH_HEAD
+OK Git Fetch
+START Git Reset
+Command: git reset --hard origin/main
+CWD: 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/
+../crs_src/crs-libfuzzer
+HEAD is now at dd60bdb feat: build builder dockerfile using nix to support 
+offline builds
+OK Git Reset
+Validate Configuration for Running
+START Validate required inputs for CRS targets
+OK Validate required inputs for CRS targets
+START Validate required environment variables for CRS targets
+OK Validate required environment variables for CRS targets
+CRS Compose Check Target Built
+START crs-libfuzzer
+START Check build outputs for build
+START 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/
+address/builds/17968751381yvq63/crs/crs-libfuzzer/llhttp_f22587c1572a/BUILD_OUT_
+DIR/build
+OK 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/
+address/builds/17968751381yvq63/crs/crs-libfuzzer/llhttp_f22587c1572a/BUILD_OUT_
+DIR/build
+OK Check build outputs for build
+OK crs-libfuzzer
+CRS Compose Run
+START Prepare Running Environment
+START Clean up exchange directory
+OK Clean up exchange directory
+START Clean up shared directories
+START Clean up shared directory for crs-libfuzzer
+OK Clean up shared directory for crs-libfuzzer
+OK Clean up shared directories
+START Prepare combined docker compose file
+OK Prepare combined docker compose file
+START Build docker images in the combined docker compose file
+Info: Building Docker images with docker-compose
+Command: docker compose -p crs_compose_1796875531ibsb73 -f 
+/tmp/8kojkitlga/docker-compose.yaml build
+CWD: .
+time="2026-12-10T01:05:33-03:00" level=warning msg="No services to build"
+OK Build docker images in the combined docker compose file
+OK Prepare Running Environment
+START Run CRSs!
+Info: Bringing up services with docker-compose
+Command: docker compose -p crs_compose_1796875531ibsb73 -f 
+/tmp/8kojkitlga/docker-compose.yaml up --abort-on-container-exit
+CWD: .
+ Network crs_compose_1796875531ibsb73-infra-only-network Creating
+ Network crs_compose_1796875531ibsb73-infra-only-network Created
+ Network crs_compose_1796875531ibsb73-network Creating
+ Network crs_compose_1796875531ibsb73-network Created
+ Network crs_compose_1796875531ibsb73-crs-libfuzzer-network Creating
+ Network crs_compose_1796875531ibsb73-crs-libfuzzer-network Created
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Creating
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Creating
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Creating
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Creating
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Created
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Created
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Created
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Created
+Attaching to crs-libfuzzer_fuzzer-1
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Starting
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Starting
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Starting
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Starting
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Started
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Started
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Started
+crs-libfuzzer_fuzzer-1  | fuzz_parser
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Started
+ Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Stopped
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Stopped
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Stopped
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Stopped
+Error (Run CRSs!): ■ Timed out.
+Containers were gracefully stopped.
+docker compose -p crs_compose_1796875531ibsb73 -f 
+/tmp/8kojkitlga/docker-compose.yaml up --abort-on-container-exit
+
+ Network crs_compose_1796875531ibsb73-infra-only-network Creating
+ Network crs_compose_1796875531ibsb73-infra-only-network Created
+ Network crs_compose_1796875531ibsb73-network Creating
+ Network crs_compose_1796875531ibsb73-network Created
+ Network crs_compose_1796875531ibsb73-crs-libfuzzer-network Creating
+ Network crs_compose_1796875531ibsb73-crs-libfuzzer-network Created
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Creating
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Creating
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Creating
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Creating
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Created
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Created
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Created
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Created
+Attaching to crs-libfuzzer_fuzzer-1
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Starting
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Starting
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Starting
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Starting
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Started
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Started
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Started
+crs-libfuzzer_fuzzer-1  | fuzz_parser
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Started
+ Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Stopped
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Stopped
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Stopped
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Stopped
+STOP Run CRSs!
+Error (Run CRSs!): ■ Timed out.
+Containers were gracefully stopped.
+docker compose -p crs_compose_1796875531ibsb73 -f 
+/tmp/8kojkitlga/docker-compose.yaml up --abort-on-container-exit
+
+ Network crs_compose_1796875531ibsb73-infra-only-network Creating
+ Network crs_compose_1796875531ibsb73-infra-only-network Created
+ Network crs_compose_1796875531ibsb73-network Creating
+ Network crs_compose_1796875531ibsb73-network Created
+ Network crs_compose_1796875531ibsb73-crs-libfuzzer-network Creating
+ Network crs_compose_1796875531ibsb73-crs-libfuzzer-network Created
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Creating
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Creating
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Creating
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Creating
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Created
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Created
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Created
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Created
+Attaching to crs-libfuzzer_fuzzer-1
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Starting
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Starting
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Starting
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Starting
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Started
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Started
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Started
+crs-libfuzzer_fuzzer-1  | fuzz_parser
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Started
+ Compose Stopping Gracefully Stopping... press Ctrl+C again to force
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Stopping
+ Container crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 Stopped
+ Container crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 Stopped
+ Container crs_compose_1796875531ibsb73-oss-crs-exchange-1 Stopped
+ Container crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 Stopped
+
+📝 Depending on your Dockerfile, You might need to run `uv run oss-crs prepare` 
+to apply your changes.
+START 🧹 Capture Docker Compose Logs
+OK 🧹 Capture Docker Compose Logs
+START 🧹 Cleanup Docker Compose
+Info: Stopping and removing containers with docker-compose down
+Command: docker compose down -v --rmi local --remove-orphans
+CWD: /tmp/8kojkitlga
+OK 🧹 Cleanup Docker Compose
+
+CRS Run Results
+────────────────────────────────────────
+crs-libfuzzer:
+  Patches: 0
+  POVs: 0
+  Seeds: 896
+    <lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/crs/crs-libfuzzer/llhttp_f22587c1572a/SUBMIT_DIR/fuzz_parser/seeds
+  Bug Candidates: 0
+
+uv run oss-crs run --compose-file ../compose/crs-libfuzzer-4cpu.yaml      900  2.52s user 1.06s system 0% cpu 13:45.42 total

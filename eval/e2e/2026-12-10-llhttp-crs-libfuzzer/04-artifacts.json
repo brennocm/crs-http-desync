@@ -1,0 +1,79 @@
+{
+  "build_id": "17968751381yvq63",
+  "run_id": "1796875531ibsb73",
+  "sanitizer": "address",
+  "meta": {
+    "path": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/meta.json",
+    "totals": {
+      "artifacts": {
+        "povs": 0,
+        "seeds": 896,
+        "patches": 0,
+        "bug_candidates": 0,
+        "reports": 0
+      },
+      "llm": {
+        "credits_used": 0.0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "sidecar": {
+        "patch_builds": 0,
+        "patch_tests": 0,
+        "pov_runs": 0
+      }
+    },
+    "crs": {
+      "crs-libfuzzer": {
+        "artifacts": {
+          "povs": 0,
+          "seeds": 896,
+          "patches": 0,
+          "bug_candidates": 0,
+          "reports": 0
+        },
+        "llm": {
+          "credits_used": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "sidecar": {
+          "patch_builds": 0,
+          "patch_tests": 0,
+          "pov_runs": 0
+        }
+      }
+    }
+  },
+  "exchange_dir": {
+    "base": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/EXCHANGE_DIR/llhttp_f22587c1572a/fuzz_parser",
+    "pov": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/EXCHANGE_DIR/llhttp_f22587c1572a/fuzz_parser/povs",
+    "seed": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/EXCHANGE_DIR/llhttp_f22587c1572a/fuzz_parser/seeds",
+    "bug_candidate": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/EXCHANGE_DIR/llhttp_f22587c1572a/fuzz_parser/bug-candidates",
+    "report": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/EXCHANGE_DIR/llhttp_f22587c1572a/fuzz_parser/reports",
+    "patch": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/EXCHANGE_DIR/llhttp_f22587c1572a/fuzz_parser/patches",
+    "diff": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/EXCHANGE_DIR/llhttp_f22587c1572a/fuzz_parser/diffs"
+  },
+  "run_logs": {
+    "base": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/logs/llhttp_f22587c1572a/fuzz_parser",
+    "compose_stdout_log": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/logs/llhttp_f22587c1572a/fuzz_parser/docker-compose.stdout.log",
+    "compose_stderr_log": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/logs/llhttp_f22587c1572a/fuzz_parser/docker-compose.stderr.log",
+    "service_logs": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/logs/llhttp_f22587c1572a/fuzz_parser/services"
+  },
+  "crs": {
+    "crs-libfuzzer": {
+      "build": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/builds/17968751381yvq63/crs/crs-libfuzzer/llhttp_f22587c1572a/BUILD_OUT_DIR",
+      "submit_dir": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/crs/crs-libfuzzer/llhttp_f22587c1572a/SUBMIT_DIR/fuzz_parser",
+      "pov": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/crs/crs-libfuzzer/llhttp_f22587c1572a/SUBMIT_DIR/fuzz_parser/povs",
+      "seed": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/crs/crs-libfuzzer/llhttp_f22587c1572a/SUBMIT_DIR/fuzz_parser/seeds",
+      "bug_candidate": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/crs/crs-libfuzzer/llhttp_f22587c1572a/SUBMIT_DIR/fuzz_parser/bug-candidates",
+      "report": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/crs/crs-libfuzzer/llhttp_f22587c1572a/SUBMIT_DIR/fuzz_parser/reports",
+      "patch": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/crs/crs-libfuzzer/llhttp_f22587c1572a/SUBMIT_DIR/fuzz_parser/patches",
+      "harness": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/crs/crs-libfuzzer/llhttp_f22587c1572a/SUBMIT_DIR/fuzz_parser/harnesses",
+      "fetch": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/EXCHANGE_DIR/llhttp_f22587c1572a/fuzz_parser",
+      "shared": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/crs/crs-libfuzzer/llhttp_f22587c1572a/SHARED_DIR/fuzz_parser",
+      "log_dir": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/crs/crs-libfuzzer/llhttp_f22587c1572a/LOG_DIR/fuzz_parser",
+      "run_logs": "<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/address/runs/1796875531ibsb73/logs/llhttp_f22587c1572a/fuzz_parser/crs/crs-libfuzzer"
+    }
+  }
+}

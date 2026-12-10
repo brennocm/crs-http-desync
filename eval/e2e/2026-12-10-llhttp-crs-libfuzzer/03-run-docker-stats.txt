@@ -1,0 +1,127 @@
+04:06:24
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	264.28%	290.8MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.16%	59.23MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.18%	59.51MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	0.81%	15.96MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:07:21
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	266.87%	301.2MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.17%	59.24MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.17%	59.5MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	0.00%	16.35MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:08:18
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	263.40%	302.7MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.19%	59.25MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.19%	59.51MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	1.09%	16.83MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:09:16
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	265.26%	303.1MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.33%	59.27MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.34%	59.52MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	0.00%	16.99MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:10:13
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	269.00%	304.1MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.30%	59.28MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.22%	59.55MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	0.00%	17MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:11:11
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	270.07%	305.9MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.19%	59.34MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.17%	59.55MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	0.00%	17.01MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:12:07
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	266.09%	306.1MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.23%	59.37MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.27%	59.57MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	1.94%	17.01MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:13:05
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	266.76%	306.3MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	16.47%	59.37MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.27%	59.57MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	0.00%	17.01MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:14:01
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	262.84%	307.4MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	13.57%	59.37MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.21%	59.59MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	1.35%	17.02MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:14:55
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	268.56%	305.5MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.21%	59.38MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.22%	59.6MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	2.03%	17.02MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:15:53
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	266.99%	305.3MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.26%	59.38MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.22%	59.61MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	1.43%	17.02MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:16:50
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	268.66%	307.9MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.21%	59.38MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.18%	59.62MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	1.19%	17.02MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:17:47
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	265.51%	306.7MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.33%	59.38MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.25%	59.62MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	1.47%	17.02MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:18:44
+crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1	269.23%	307.2MiB / 8GiB
+crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1	0.20%	59.38MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1	0.17%	59.62MiB / 2GiB
+crs_compose_1796875531ibsb73-oss-crs-exchange-1	0.90%	17.03MiB / 2GiB
+  crs_compose_1796875531ibsb73-crs-libfuzzer_fuzzer-1 cpuset=1-3 mem=8589934592
+  crs_compose_1796875531ibsb73-oss-crs-builder-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-runner-sidecar-1 cpuset=0 mem=2147483648
+  crs_compose_1796875531ibsb73-oss-crs-exchange-1 cpuset=0 mem=2147483648
+04:19:41

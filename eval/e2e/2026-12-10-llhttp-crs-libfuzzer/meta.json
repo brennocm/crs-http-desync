@@ -1,0 +1,42 @@
+{
+  "crs": {
+    "crs-libfuzzer": {
+      "artifacts": {
+        "bug_candidates": 0,
+        "patches": 0,
+        "povs": 0,
+        "reports": 0,
+        "seeds": 896
+      },
+      "llm": {
+        "completion_tokens": 0,
+        "credits_used": 0.0,
+        "prompt_tokens": 0
+      },
+      "sidecar": {
+        "patch_builds": 0,
+        "patch_tests": 0,
+        "pov_runs": 0
+      }
+    }
+  },
+  "totals": {
+    "artifacts": {
+      "bug_candidates": 0,
+      "patches": 0,
+      "povs": 0,
+      "reports": 0,
+      "seeds": 896
+    },
+    "llm": {
+      "completion_tokens": 0,
+      "credits_used": 0.0,
+      "prompt_tokens": 0
+    },
+    "sidecar": {
+      "patch_builds": 0,
+      "patch_tests": 0,
+      "pov_runs": 0
+    }
+  }
+}

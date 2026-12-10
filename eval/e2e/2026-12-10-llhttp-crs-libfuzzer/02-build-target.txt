@@ -1,0 +1,1137 @@
+Init CRS: crs-libfuzzer
+START Git Fetch
+Command: git fetch --recurse-submodules origin main
+CWD: 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/
+../crs_src/crs-libfuzzer
+From https://github.com/Team-Atlanta/crs-libfuzzer
+ * branch            main       -> FETCH_HEAD
+OK Git Fetch
+START Git Reset
+Command: git reset --hard origin/main
+CWD: 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/
+../crs_src/crs-libfuzzer
+HEAD is now at dd60bdb feat: build builder dockerfile using nix to support 
+offline builds
+OK Git Reset
+Building llhttp docker image
+START Build docker image (plain)
+Command: docker buildx build -t llhttp:f22587c1572a -f 
+<lab>/oss-crs/.oss-crs-workdir/targets/llhttp/.oss-crs-d
+ockerfiles/build-b51eec806a2e440aaf022ebeb712d68c.Dockerfile 
+<lab>/oss-fuzz/projects/llhttp
+CWD: <lab>/oss-crs/.oss-crs-workdir/targets/llhttp
+#0 building with "default" instance using docker driver
+#1 [internal] load build definition from 
+build-b51eec806a2e440aaf022ebeb712d68c.Dockerfile
+#1 transferring dockerfile: 1.06kB done
+#1 DONE 0.0s
+#2 [internal] load metadata for gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04
+#2 DONE 3.2s
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.1s
+#4 [internal] load build context
+#4 transferring context: 2.20kB done
+#4 DONE 0.1s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 resolve 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e 0.1s done
+#5 DONE 1.3s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 sha256:be4d2a6e261e70389d30c5808a5b07aae9236864d6dcc1d418c8aec56cacfd45 0B / 
+1.42MB 0.2s
+#5 sha256:506bc4d92e9b76aa6252a0a48940d0cde04e9ae04f8d2f416a85d8287b37cec8 0B / 
+242B 0.2s
+#5 sha256:25fb7591f49bd6e6bf4550f297d5d1f75f42bbe9fac998fe6af633327a012f62 0B / 
+2.34kB 0.2s
+#5 sha256:62fdd91d4a8bd60711fbe19f5274d588c92d442534916b01c0ec76e45bed0869 0B / 
+572B 0.2s
+#5 sha256:25fb7591f49bd6e6bf4550f297d5d1f75f42bbe9fac998fe6af633327a012f62 
+2.34kB / 2.34kB 0.7s done
+#5 sha256:74281c93aa6c86bce108339b7be8ef6d8dc74f29714e626fcd6995244f0ccbb8 0B / 
+766B 0.2s
+#5 sha256:506bc4d92e9b76aa6252a0a48940d0cde04e9ae04f8d2f416a85d8287b37cec8 242B 
+/ 242B 1.2s done
+#5 sha256:62fdd91d4a8bd60711fbe19f5274d588c92d442534916b01c0ec76e45bed0869 572B 
+/ 572B 1.3s done
+#5 sha256:74281c93aa6c86bce108339b7be8ef6d8dc74f29714e626fcd6995244f0ccbb8 766B 
+/ 766B 0.6s done
+#5 sha256:5e2e1ecd452d2d94a69f4c6b02ce4d36f2bf64538fe7b65afeee4be2c03d2684 0B / 
+7.31MB 0.2s
+#5 sha256:7b390a8648ef9418386212c4a9539b9b56aeb751549e2a329e6835045943655b 0B / 
+1.99MB 0.2s
+#5 sha256:dd6119b46d68c732cbbe408de705d488962c16c8a536c1f07eec9e8beecff3a4 0B / 
+1.99MB 0.2s
+#5 sha256:be4d2a6e261e70389d30c5808a5b07aae9236864d6dcc1d418c8aec56cacfd45 
+1.42MB / 1.42MB 1.7s done
+#5 sha256:b779da3b13c586013421213cd68341bf5200796a422f9fc1b41acb53d956e7df 0B / 
+1.66MB 0.2s
+#5 sha256:b779da3b13c586013421213cd68341bf5200796a422f9fc1b41acb53d956e7df 
+1.66MB / 1.66MB 1.7s done
+#5 sha256:5e2e1ecd452d2d94a69f4c6b02ce4d36f2bf64538fe7b65afeee4be2c03d2684 
+1.05MB / 7.31MB 2.3s
+#5 sha256:7b390a8648ef9418386212c4a9539b9b56aeb751549e2a329e6835045943655b 
+1.05MB / 1.99MB 2.3s
+#5 sha256:dd6119b46d68c732cbbe408de705d488962c16c8a536c1f07eec9e8beecff3a4 
+1.05MB / 1.99MB 2.3s
+#5 sha256:45d6974f05541149bbc75294f69a7a632d6ead0863018e4c7997ddc3dd7674d0 0B / 
+1.66MB 0.2s
+#5 sha256:5e2e1ecd452d2d94a69f4c6b02ce4d36f2bf64538fe7b65afeee4be2c03d2684 
+2.10MB / 7.31MB 2.4s
+#5 sha256:7b390a8648ef9418386212c4a9539b9b56aeb751549e2a329e6835045943655b 
+1.99MB / 1.99MB 2.3s done
+#5 sha256:dd6119b46d68c732cbbe408de705d488962c16c8a536c1f07eec9e8beecff3a4 
+1.99MB / 1.99MB 2.4s done
+#5 sha256:5e2e1ecd452d2d94a69f4c6b02ce4d36f2bf64538fe7b65afeee4be2c03d2684 
+6.29MB / 7.31MB 2.6s
+#5 sha256:e9d94cc9849b187edac7d1dfca9365d8362a4238d4bc6ca5e972907bd4f4e643 0B / 
+19.55kB 0.2s
+#5 sha256:e18666cc2a78269c86e330f719411452f64355b738e05a4a901eccc33cee583d 0B / 
+8.88kB 0.2s
+#5 sha256:5e2e1ecd452d2d94a69f4c6b02ce4d36f2bf64538fe7b65afeee4be2c03d2684 
+7.31MB / 7.31MB 2.7s done
+#5 sha256:103e563a6f5f02dd941d200b678d193911a5b6a4685dacc07dcf5314eb9acffe 0B / 
+6.50MB 0.2s
+#5 sha256:e18666cc2a78269c86e330f719411452f64355b738e05a4a901eccc33cee583d 
+8.88kB / 8.88kB 0.5s done
+#5 sha256:97be17b31bf412cc59670198cb49a91d3fba9f1acd1d702e23d07b702c08885c 0B / 
+1.23kB 0.2s
+#5 sha256:e9d94cc9849b187edac7d1dfca9365d8362a4238d4bc6ca5e972907bd4f4e643 
+19.55kB / 19.55kB 0.8s done
+#5 sha256:a8d8602ee9a2aaf5900f012e27289498463b8d4e7d8f93e73e5471649392f6b8 0B / 
+526.34kB 0.2s
+#5 sha256:45d6974f05541149bbc75294f69a7a632d6ead0863018e4c7997ddc3dd7674d0 
+1.05MB / 1.66MB 1.7s
+#5 sha256:97be17b31bf412cc59670198cb49a91d3fba9f1acd1d702e23d07b702c08885c 
+1.23kB / 1.23kB 0.6s done
+#5 sha256:45d6974f05541149bbc75294f69a7a632d6ead0863018e4c7997ddc3dd7674d0 
+1.66MB / 1.66MB 1.7s done
+#5 sha256:1b1f7ccbc0b9be06b7222ab9e4aa17b9ef057148d5aad98cf0ada2be75af5086 0B / 
+1.04MB 0.3s
+#5 sha256:790da0d3dab269fe0ca784fb35283c4c1dea81a6cd80957c5787091d1b6174e8 0B / 
+1.10kB 0.2s
+#5 sha256:790da0d3dab269fe0ca784fb35283c4c1dea81a6cd80957c5787091d1b6174e8 
+1.10kB / 1.10kB 0.5s done
+#5 sha256:103e563a6f5f02dd941d200b678d193911a5b6a4685dacc07dcf5314eb9acffe 
+1.05MB / 6.50MB 1.7s
+#5 sha256:21fd756e851cb305002500b62aab95ea7f7373a02b8bf77a210de2f971d50ab4 0B / 
+5.24MB 0.2s
+#5 sha256:103e563a6f5f02dd941d200b678d193911a5b6a4685dacc07dcf5314eb9acffe 
+2.10MB / 6.50MB 1.8s
+#5 sha256:103e563a6f5f02dd941d200b678d193911a5b6a4685dacc07dcf5314eb9acffe 
+4.19MB / 6.50MB 2.0s
+#5 sha256:103e563a6f5f02dd941d200b678d193911a5b6a4685dacc07dcf5314eb9acffe 
+6.50MB / 6.50MB 2.1s done
+#5 sha256:13f56cda868acedccb3bd6b4130228bae5da70656a0807405eebe2416d5c8247 0B / 
+1.23MB 0.2s
+#5 sha256:a8d8602ee9a2aaf5900f012e27289498463b8d4e7d8f93e73e5471649392f6b8 
+526.34kB / 526.34kB 1.9s done
+#5 sha256:1b1f7ccbc0b9be06b7222ab9e4aa17b9ef057148d5aad98cf0ada2be75af5086 
+1.04MB / 1.04MB 1.7s done
+#5 sha256:73f9ce8f2f9b4dfaf183c1b3991efd5e056e5389578a5e8550c839d74288b2e7 0B / 
+786B 0.2s
+#5 sha256:fdb63af4ee0ecdbe33fc84899ea7e8ce4e448945de144a0ba9119025ba497a73 0B / 
+3.06MB 0.2s
+#5 sha256:73f9ce8f2f9b4dfaf183c1b3991efd5e056e5389578a5e8550c839d74288b2e7 786B 
+/ 786B 0.5s done
+#5 sha256:cd95153d3041e0884f89d2c40963e33dac880c2e703ec521398acfc5e9f5e9ed 0B / 
+675B 0.2s
+#5 sha256:cd95153d3041e0884f89d2c40963e33dac880c2e703ec521398acfc5e9f5e9ed 675B 
+/ 675B 0.5s done
+#5 sha256:7904f10de16c281c7cb96083753b4d99aaf58b8d8c5b3a54d4da8ae19a679e8d 0B / 
+2.09MB 0.2s
+#5 sha256:21fd756e851cb305002500b62aab95ea7f7373a02b8bf77a210de2f971d50ab4 
+1.05MB / 5.24MB 2.1s
+#5 sha256:21fd756e851cb305002500b62aab95ea7f7373a02b8bf77a210de2f971d50ab4 
+2.10MB / 5.24MB 2.3s
+#5 sha256:21fd756e851cb305002500b62aab95ea7f7373a02b8bf77a210de2f971d50ab4 
+4.19MB / 5.24MB 2.4s
+#5 sha256:21fd756e851cb305002500b62aab95ea7f7373a02b8bf77a210de2f971d50ab4 
+5.24MB / 5.24MB 2.5s done
+#5 sha256:13f56cda868acedccb3bd6b4130228bae5da70656a0807405eebe2416d5c8247 
+1.05MB / 1.23MB 2.1s
+#5 sha256:13f56cda868acedccb3bd6b4130228bae5da70656a0807405eebe2416d5c8247 
+1.23MB / 1.23MB 2.1s done
+#5 sha256:f4971873ec3304f3df36862acea31c46ce18a554b279de0fc299e75196811d65 0B / 
+862.72kB 0.3s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 0B / 
+54.61MB 0.2s
+#5 sha256:fdb63af4ee0ecdbe33fc84899ea7e8ce4e448945de144a0ba9119025ba497a73 
+3.06MB / 3.06MB 2.4s done
+#5 sha256:7904f10de16c281c7cb96083753b4d99aaf58b8d8c5b3a54d4da8ae19a679e8d 
+1.05MB / 2.09MB 1.7s
+#5 sha256:d992a7cdbec9c269cdeeeed42700fabd3bcb7467743f82717d6894163e503a8e 0B / 
+2.93MB 0.2s
+#5 sha256:7904f10de16c281c7cb96083753b4d99aaf58b8d8c5b3a54d4da8ae19a679e8d 
+2.09MB / 2.09MB 1.8s done
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 0B / 
+167.58MB 0.2s
+#5 sha256:f4971873ec3304f3df36862acea31c46ce18a554b279de0fc299e75196811d65 
+862.72kB / 862.72kB 1.5s
+#5 sha256:f4971873ec3304f3df36862acea31c46ce18a554b279de0fc299e75196811d65 
+862.72kB / 862.72kB 1.7s done
+#5 sha256:294d67cff951cf7f02628d83436197b4a08b2110dcc95ed7654bc37015a21b9b 0B / 
+1.88kB 0.2s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+5.24MB / 54.61MB 2.0s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+8.39MB / 54.61MB 2.1s
+#5 sha256:d992a7cdbec9c269cdeeeed42700fabd3bcb7467743f82717d6894163e503a8e 
+1.05MB / 2.93MB 1.5s
+#5 sha256:294d67cff951cf7f02628d83436197b4a08b2110dcc95ed7654bc37015a21b9b 
+1.88kB / 1.88kB 0.5s done
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+11.53MB / 54.61MB 2.3s
+#5 sha256:d992a7cdbec9c269cdeeeed42700fabd3bcb7467743f82717d6894163e503a8e 
+2.10MB / 2.93MB 1.7s
+#5 sha256:beeb030019c11aa633fcb729edee562fb5979dda38f4973769cd26aa9c1c5ff3 0B / 
+159B 0.2s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+16.78MB / 54.61MB 2.6s
+#5 sha256:d992a7cdbec9c269cdeeeed42700fabd3bcb7467743f82717d6894163e503a8e 
+2.93MB / 2.93MB 1.9s done
+#5 sha256:beeb030019c11aa633fcb729edee562fb5979dda38f4973769cd26aa9c1c5ff3 159B 
+/ 159B 0.5s done
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 0B / 
+337.84MB 0.2s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+22.02MB / 54.61MB 2.9s
+#5 sha256:c6fe0e5da779df0b70f92d33d9c659b3a3b92ca20541beb33de9d16bfc6df8df 0B / 
+3.51kB 0.2s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+25.17MB / 54.61MB 3.2s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+9.44MB / 167.58MB 2.3s
+#5 sha256:c6fe0e5da779df0b70f92d33d9c659b3a3b92ca20541beb33de9d16bfc6df8df 
+3.51kB / 3.51kB 0.5s done
+#5 sha256:699e1c1de862fe724e60103c49089aae123f21f023b97b910737b375333b137c 0B / 
+3.51kB 0.2s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+29.36MB / 54.61MB 3.5s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+32.51MB / 54.61MB 3.8s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+19.92MB / 167.58MB 2.9s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+36.70MB / 54.61MB 4.1s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+39.85MB / 54.61MB 4.4s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+29.36MB / 167.58MB 3.6s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+44.04MB / 54.61MB 4.7s
+#5 sha256:699e1c1de862fe724e60103c49089aae123f21f023b97b910737b375333b137c 
+3.51kB / 3.51kB 1.5s done
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 0B / 
+32.92MB 0.2s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+48.23MB / 54.61MB 5.0s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+51.19MB / 54.61MB 5.3s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+37.75MB / 167.58MB 4.4s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+54.61MB / 54.61MB 5.7s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+17.83MB / 337.84MB 3.6s
+#5 sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 
+54.61MB / 54.61MB 6.3s done
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+47.19MB / 167.58MB 5.4s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+2.10MB / 32.92MB 1.8s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+4.19MB / 32.92MB 2.1s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+6.29MB / 32.92MB 2.6s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+55.57MB / 167.58MB 6.8s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+8.93MB / 32.92MB 3.0s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+11.53MB / 32.92MB 3.5s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+13.63MB / 32.92MB 3.8s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+15.51MB / 32.92MB 4.1s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+65.01MB / 167.58MB 8.3s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+17.83MB / 32.92MB 4.4s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+35.65MB / 337.84MB 6.6s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+19.92MB / 32.92MB 4.8s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+22.02MB / 32.92MB 5.1s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+24.12MB / 32.92MB 5.4s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+73.40MB / 167.58MB 9.6s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+26.21MB / 32.92MB 5.7s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+28.31MB / 32.92MB 6.0s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+30.41MB / 32.92MB 6.3s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+32.92MB / 32.92MB 6.8s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+82.84MB / 167.58MB 10.8s
+#5 sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 
+32.92MB / 32.92MB 7.0s done
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+54.53MB / 337.84MB 9.3s
+#5 extracting 
+sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+91.23MB / 167.58MB 11.9s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+99.61MB / 167.58MB 13.2s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+72.35MB / 337.84MB 11.9s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+108.00MB / 167.58MB 14.4s
+#5 extracting 
+sha256:ced0ea0ebb1b45af9cd33310abec3df449f075ef37e8268f3ea1e38252668a29 3.7s 
+done
+#5 extracting 
+sha256:699e1c1de862fe724e60103c49089aae123f21f023b97b910737b375333b137c
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+116.39MB / 167.58MB 13.0s
+#5 extracting 
+sha256:699e1c1de862fe724e60103c49089aae123f21f023b97b910737b375333b137c done
+#5 extracting 
+sha256:c6fe0e5da779df0b70f92d33d9c659b3a3b92ca20541beb33de9d16bfc6df8df 0.1s 
+done
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+90.18MB / 337.84MB 11.8s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+124.78MB / 167.58MB 14.0s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+133.17MB / 167.58MB 14.9s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+109.05MB / 337.84MB 13.9s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+141.56MB / 167.58MB 15.8s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+149.95MB / 167.58MB 16.6s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+126.88MB / 337.84MB 15.7s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+158.33MB / 167.58MB 17.5s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+166.72MB / 167.58MB 18.4s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+143.84MB / 337.84MB 17.0s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+161.48MB / 337.84MB 18.1s
+#5 sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 
+167.58MB / 167.58MB 20.3s done
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+180.36MB / 337.84MB 19.3s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+199.23MB / 337.84MB 20.3s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+218.10MB / 337.84MB 21.5s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+238.03MB / 337.84MB 22.7s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+256.90MB / 337.84MB 24.2s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+275.78MB / 337.84MB 25.4s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+294.65MB / 337.84MB 26.3s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+314.57MB / 337.84MB 28.0s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+333.45MB / 337.84MB 30.8s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+337.84MB / 337.84MB 35.9s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+337.84MB / 337.84MB 41.0s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+337.84MB / 337.84MB 46.1s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+337.84MB / 337.84MB 51.2s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+337.84MB / 337.84MB 56.3s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+337.84MB / 337.84MB 61.4s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+337.84MB / 337.84MB 66.5s
+#5 sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 
+337.84MB / 337.84MB 66.8s done
+#5 extracting 
+sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4
+#5 extracting 
+sha256:9362c711d14d24d6b3ad1275b3163d395455a7d04fc3003f9d4f6b5a7b46dfa4 6.9s 
+done
+#5 DONE 85.9s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:beeb030019c11aa633fcb729edee562fb5979dda38f4973769cd26aa9c1c5ff3 0.0s 
+done
+#5 extracting 
+sha256:294d67cff951cf7f02628d83436197b4a08b2110dcc95ed7654bc37015a21b9b 0.0s 
+done
+#5 extracting 
+sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe
+#5 extracting 
+sha256:3421721b5ab9dd7c705165c53ccf6e900404081e9f88052c08b07fa6ea398fbe 3.5s 
+done
+#5 DONE 89.5s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979
+#5 extracting 
+sha256:10d6b0963450acac8260fabfa2f07226c7aa256f00e2469c5fae4330610fc979 2.1s 
+done
+#5 DONE 91.5s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:d992a7cdbec9c269cdeeeed42700fabd3bcb7467743f82717d6894163e503a8e
+#5 extracting 
+sha256:d992a7cdbec9c269cdeeeed42700fabd3bcb7467743f82717d6894163e503a8e 0.3s 
+done
+#5 DONE 91.8s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:f4971873ec3304f3df36862acea31c46ce18a554b279de0fc299e75196811d65 0.1s 
+done
+#5 extracting 
+sha256:7904f10de16c281c7cb96083753b4d99aaf58b8d8c5b3a54d4da8ae19a679e8d 0.0s 
+done
+#5 DONE 91.9s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:cd95153d3041e0884f89d2c40963e33dac880c2e703ec521398acfc5e9f5e9ed 0.0s 
+done
+#5 extracting 
+sha256:fdb63af4ee0ecdbe33fc84899ea7e8ce4e448945de144a0ba9119025ba497a73
+#5 extracting 
+sha256:fdb63af4ee0ecdbe33fc84899ea7e8ce4e448945de144a0ba9119025ba497a73 0.8s 
+done
+#5 DONE 92.7s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:73f9ce8f2f9b4dfaf183c1b3991efd5e056e5389578a5e8550c839d74288b2e7
+#5 extracting 
+sha256:73f9ce8f2f9b4dfaf183c1b3991efd5e056e5389578a5e8550c839d74288b2e7 0.6s 
+done
+#5 DONE 93.3s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:21fd756e851cb305002500b62aab95ea7f7373a02b8bf77a210de2f971d50ab4
+#5 extracting 
+sha256:21fd756e851cb305002500b62aab95ea7f7373a02b8bf77a210de2f971d50ab4 19.0s 
+done
+#5 DONE 112.3s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:13f56cda868acedccb3bd6b4130228bae5da70656a0807405eebe2416d5c8247 0.1s 
+done
+#5 extracting 
+sha256:790da0d3dab269fe0ca784fb35283c4c1dea81a6cd80957c5787091d1b6174e8 0.0s 
+done
+#5 DONE 112.4s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:1b1f7ccbc0b9be06b7222ab9e4aa17b9ef057148d5aad98cf0ada2be75af5086 0.1s 
+done
+#5 extracting 
+sha256:a8d8602ee9a2aaf5900f012e27289498463b8d4e7d8f93e73e5471649392f6b8 0.1s 
+done
+#5 DONE 112.6s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:97be17b31bf412cc59670198cb49a91d3fba9f1acd1d702e23d07b702c08885c 0.0s 
+done
+#5 extracting 
+sha256:103e563a6f5f02dd941d200b678d193911a5b6a4685dacc07dcf5314eb9acffe
+#5 extracting 
+sha256:103e563a6f5f02dd941d200b678d193911a5b6a4685dacc07dcf5314eb9acffe 0.2s 
+done
+#5 DONE 112.8s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:e18666cc2a78269c86e330f719411452f64355b738e05a4a901eccc33cee583d 0.0s 
+done
+#5 extracting 
+sha256:e9d94cc9849b187edac7d1dfca9365d8362a4238d4bc6ca5e972907bd4f4e643 0.0s 
+done
+#5 extracting 
+sha256:45d6974f05541149bbc75294f69a7a632d6ead0863018e4c7997ddc3dd7674d0 0.1s 
+done
+#5 DONE 113.0s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:b779da3b13c586013421213cd68341bf5200796a422f9fc1b41acb53d956e7df 0.0s 
+done
+#5 extracting 
+sha256:dd6119b46d68c732cbbe408de705d488962c16c8a536c1f07eec9e8beecff3a4 0.0s 
+done
+#5 extracting 
+sha256:7b390a8648ef9418386212c4a9539b9b56aeb751549e2a329e6835045943655b 0.1s 
+done
+#5 DONE 113.1s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:5e2e1ecd452d2d94a69f4c6b02ce4d36f2bf64538fe7b65afeee4be2c03d2684 0.1s 
+done
+#5 DONE 113.2s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:74281c93aa6c86bce108339b7be8ef6d8dc74f29714e626fcd6995244f0ccbb8 0.0s 
+done
+#5 extracting 
+sha256:25fb7591f49bd6e6bf4550f297d5d1f75f42bbe9fac998fe6af633327a012f62 0.0s 
+done
+#5 extracting 
+sha256:62fdd91d4a8bd60711fbe19f5274d588c92d442534916b01c0ec76e45bed0869 0.0s 
+done
+#5 extracting 
+sha256:506bc4d92e9b76aa6252a0a48940d0cde04e9ae04f8d2f416a85d8287b37cec8 0.0s 
+done
+#5 DONE 113.4s
+#5 [1/7] FROM 
+gcr.io/oss-fuzz-base/base-builder:ubuntu-24-04@sha256:2d90b29754ce25b5bc2c2386a1
+5dee582749f38983ecbab8c3f27b352a67e30e
+#5 extracting 
+sha256:be4d2a6e261e70389d30c5808a5b07aae9236864d6dcc1d418c8aec56cacfd45 0.1s 
+done
+#5 DONE 113.4s
+#6 [2/7] RUN apt-get update     && apt-get install -y make autoconf automake 
+libtool
+#6 1.286 Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+#6 1.297 Get:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 
+kB]
+#6 1.487 Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+#6 1.708 Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+#6 2.078 Get:5 http://security.ubuntu.com/ubuntu noble-security/universe amd64 
+Packages [1634 kB]
+#6 2.913 Get:6 http://security.ubuntu.com/ubuntu noble-security/main amd64 
+Packages [1612 kB]
+#6 3.028 Get:7 http://security.ubuntu.com/ubuntu noble-security/main i386 
+Packages [524 kB]
+#6 3.147 Fetched 3896 kB in 3s (1386 kB/s)
+#6 3.147 Reading package lists...
+#6 4.837 Reading package lists...
+#6 6.426 Building dependency tree...
+#6 6.832 Reading state information...
+#6 7.305 make is already the newest version (4.3-4.1build2).
+#6 7.305 make set to manually installed.
+#6 7.305 The following additional packages will be installed:
+#6 7.309   file libltdl-dev libltdl7 libmagic-mgc libmagic1t64
+#6 7.312 Suggested packages:
+#6 7.312   autoconf-archive gnu-standards autoconf-doc gettext libtool-doc 
+gfortran
+#6 7.312   | fortran95-compiler gcj-jdk
+#6 7.381 The following NEW packages will be installed:
+#6 7.385   autoconf automake file libltdl-dev libltdl7 libmagic-mgc libmagic1t64
+#6 7.389   libtool
+#6 8.051 0 upgraded, 8 newly installed, 0 to remove and 0 not upgraded.
+#6 8.051 Need to get 1689 kB of archives.
+#6 8.051 After this operation, 15.1 MB of additional disk space will be used.
+#6 8.051 Get:1 http://archive.ubuntu.com/ubuntu noble/main amd64 libmagic-mgc 
+amd64 1:5.45-3build1 [307 kB]
+#6 9.455 Get:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libmagic1t64 
+amd64 1:5.45-3build1 [87.2 kB]
+#6 9.504 Get:3 http://archive.ubuntu.com/ubuntu noble/main amd64 file amd64 
+1:5.45-3build1 [22.0 kB]
+#6 9.517 Get:4 http://archive.ubuntu.com/ubuntu noble/main amd64 autoconf all 
+2.71-3 [339 kB]
+#6 9.751 Get:5 http://archive.ubuntu.com/ubuntu noble/main amd64 automake all 
+1:1.16.5-1.3ubuntu1 [558 kB]
+#6 10.12 Get:6 http://archive.ubuntu.com/ubuntu noble/main amd64 libltdl7 amd64 
+2.4.7-7build1 [40.3 kB]
+#6 10.12 Get:7 http://archive.ubuntu.com/ubuntu noble/main amd64 libltdl-dev 
+amd64 2.4.7-7build1 [168 kB]
+#6 10.13 Get:8 http://archive.ubuntu.com/ubuntu noble/main amd64 libtool all 
+2.4.7-7build1 [166 kB]
+#6 10.38 debconf: delaying package configuration, since apt-utils is not 
+installed
+#6 10.44 Fetched 1689 kB in 3s (623 kB/s)
+#6 10.49 Selecting previously unselected package libmagic-mgc.
+#6 10.49 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 17590 files and directories currently installed.)
+#6 10.51 Preparing to unpack .../0-libmagic-mgc_1%3a5.45-3build1_amd64.deb ...
+#6 10.52 Unpacking libmagic-mgc (1:5.45-3build1) ...
+#6 10.64 Selecting previously unselected package libmagic1t64:amd64.
+#6 10.64 Preparing to unpack .../1-libmagic1t64_1%3a5.45-3build1_amd64.deb ...
+#6 10.65 Unpacking libmagic1t64:amd64 (1:5.45-3build1) ...
+#6 10.71 Selecting previously unselected package file.
+#6 10.72 Preparing to unpack .../2-file_1%3a5.45-3build1_amd64.deb ...
+#6 10.73 Unpacking file (1:5.45-3build1) ...
+#6 10.79 Selecting previously unselected package autoconf.
+#6 10.79 Preparing to unpack .../3-autoconf_2.71-3_all.deb ...
+#6 10.80 Unpacking autoconf (2.71-3) ...
+#6 10.93 Selecting previously unselected package automake.
+#6 10.93 Preparing to unpack .../4-automake_1%3a1.16.5-1.3ubuntu1_all.deb ...
+#6 10.94 Unpacking automake (1:1.16.5-1.3ubuntu1) ...
+#6 11.04 Selecting previously unselected package libltdl7:amd64.
+#6 11.04 Preparing to unpack .../5-libltdl7_2.4.7-7build1_amd64.deb ...
+#6 11.05 Unpacking libltdl7:amd64 (2.4.7-7build1) ...
+#6 11.11 Selecting previously unselected package libltdl-dev:amd64.
+#6 11.12 Preparing to unpack .../6-libltdl-dev_2.4.7-7build1_amd64.deb ...
+#6 11.13 Unpacking libltdl-dev:amd64 (2.4.7-7build1) ...
+#6 11.32 Selecting previously unselected package libtool.
+#6 11.32 Preparing to unpack .../7-libtool_2.4.7-7build1_all.deb ...
+#6 11.33 Unpacking libtool (2.4.7-7build1) ...
+#6 11.42 Setting up libmagic-mgc (1:5.45-3build1) ...
+#6 11.44 Setting up libmagic1t64:amd64 (1:5.45-3build1) ...
+#6 11.47 Setting up file (1:5.45-3build1) ...
+#6 11.50 Setting up libltdl7:amd64 (2.4.7-7build1) ...
+#6 11.52 Setting up autoconf (2.71-3) ...
+#6 11.56 Setting up automake (1:1.16.5-1.3ubuntu1) ...
+#6 11.58 update-alternatives: using /usr/bin/automake-1.16 to provide 
+/usr/bin/automake (automake) in auto mode
+#6 11.59 update-alternatives: warning: skip creation of 
+/usr/share/man/man1/automake.1.gz because associated file 
+/usr/share/man/man1/automake-1.16.1.gz (of link group automake) doesn't exist
+#6 11.59 update-alternatives: warning: skip creation of 
+/usr/share/man/man1/aclocal.1.gz because associated file 
+/usr/share/man/man1/aclocal-1.16.1.gz (of link group automake) doesn't exist
+#6 11.61 Setting up libtool (2.4.7-7build1) ...
+#6 11.63 Setting up libltdl-dev:amd64 (2.4.7-7build1) ...
+#6 11.65 Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+#6 DONE 22.8s
+#7 [3/7] RUN install_javascript.sh
+#7 0.300 + apt-get update
+#7 3.207 Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+#7 3.207 Hit:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+#7 3.207 Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+#7 3.207 Hit:4 http://security.ubuntu.com/ubuntu noble-security InRelease
+#7 8.486 Reading package lists...
+#7 10.53 + apt-get install -y ca-certificates curl gnupg
+#7 10.54 Reading package lists...
+#7 12.37 Building dependency tree...
+#7 12.79 Reading state information...
+#7 13.36 ca-certificates is already the newest version 
+(20261130ubuntu0.24.04.1).
+#7 13.36 ca-certificates set to manually installed.
+#7 13.36 curl is already the newest version (8.5.0-2ubuntu10.16).
+#7 13.36 gnupg is already the newest version (2.4.4-2ubuntu17.6).
+#7 13.36 gnupg set to manually installed.
+#7 13.36 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+#7 13.37 + mkdir -p /etc/apt/keyrings
+#7 13.37 + gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
+#7 13.37 + curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key
+#7 13.51 + NODE_MAJOR=20
+#7 13.51 + tee /etc/apt/sources.list.d/nodesource.list
+#7 13.51 + echo 'deb [signed-by=/etc/apt/keyrings/nodesource.gpg] 
+https://deb.nodesource.com/node_20.x nodistro main'
+#7 16.70 deb [signed-by=/etc/apt/keyrings/nodesource.gpg] 
+https://deb.nodesource.com/node_20.x nodistro main
+#7 16.70 + apt-get update
+#7 17.23 Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+#7 17.38 Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+#7 17.60 Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+#7 17.83 Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+#7 18.53 Get:5 https://deb.nodesource.com/node_20.x nodistro InRelease [12.1 kB]
+#7 18.66 Get:6 https://deb.nodesource.com/node_20.x nodistro/main amd64 Packages
+[14.7 kB]
+#7 19.11 Fetched 26.8 kB in 2s (13.7 kB/s)
+#7 19.11 Reading package lists...
+#7 21.07 + apt-get install nodejs -y
+#7 21.08 Reading package lists...
+#7 24.23 Building dependency tree...
+#7 24.57 Reading state information...
+#7 24.84 The following additional packages will be installed:
+#7 24.84   libpython3-stdlib libpython3.12-minimal libpython3.12-stdlib 
+media-types
+#7 24.84   python3 python3-minimal python3.12 python3.12-minimal
+#7 24.84 Suggested packages:
+#7 24.84   python3-doc python3-tk python3-venv python3.12-venv python3.12-doc
+#7 24.84   binfmt-support
+#7 24.91 The following NEW packages will be installed:
+#7 24.91   libpython3-stdlib libpython3.12-minimal libpython3.12-stdlib 
+media-types
+#7 24.91   nodejs python3 python3-minimal python3.12 python3.12-minimal
+#7 25.37 0 upgraded, 9 newly installed, 0 to remove and 0 not upgraded.
+#7 25.37 Need to get 38.2 MB of archives.
+#7 25.37 After this operation, 220 MB of additional disk space will be used.
+#7 25.37 Get:1 https://deb.nodesource.com/node_20.x nodistro/main amd64 nodejs 
+amd64 20.20.2-1nodesource1 [32.2 MB]
+#7 25.56 Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 
+libpython3.12-minimal amd64 3.12.3-1ubuntu0.18 [840 kB]
+#7 24.78 Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 
+python3.12-minimal amd64 3.12.3-1ubuntu0.18 [2338 kB]
+#7 25.38 Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 
+python3-minimal amd64 3.12.3-0ubuntu2.1 [27.4 kB]
+#7 25.39 Get:5 http://archive.ubuntu.com/ubuntu noble/main amd64 media-types all
+10.1.0 [27.5 kB]
+#7 25.39 Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 
+libpython3.12-stdlib amd64 3.12.3-1ubuntu0.18 [2071 kB]
+#7 25.60 Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 
+python3.12 amd64 3.12.3-1ubuntu0.18 [651 kB]
+#7 25.64 Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 
+libpython3-stdlib amd64 3.12.3-0ubuntu2.1 [10.1 kB]
+#7 25.64 Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3
+amd64 3.12.3-0ubuntu2.1 [23.0 kB]
+#7 40.66 debconf: delaying package configuration, since apt-utils is not 
+installed
+#7 41.54 Fetched 38.2 MB in 3s (11.4 MB/s)
+#7 42.92 Selecting previously unselected package libpython3.12-minimal:amd64.
+#7 42.92 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 17909 files and directories currently installed.)
+#7 42.94 Preparing to unpack 
+.../libpython3.12-minimal_3.12.3-1ubuntu0.18_amd64.deb ...
+#7 43.28 Unpacking libpython3.12-minimal:amd64 (3.12.3-1ubuntu0.18) ...
+#7 46.00 Selecting previously unselected package python3.12-minimal.
+#7 46.00 Preparing to unpack .../python3.12-minimal_3.12.3-1ubuntu0.18_amd64.deb
+...
+#7 46.23 Unpacking python3.12-minimal (3.12.3-1ubuntu0.18) ...
+#7 48.58 Setting up libpython3.12-minimal:amd64 (3.12.3-1ubuntu0.18) ...
+#7 49.74 Setting up python3.12-minimal (3.12.3-1ubuntu0.18) ...
+#7 51.74 Selecting previously unselected package python3-minimal.
+#7 51.74 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 18220 files and directories currently installed.)
+#7 51.75 Preparing to unpack .../python3-minimal_3.12.3-0ubuntu2.1_amd64.deb ...
+#7 51.76 Unpacking python3-minimal (3.12.3-0ubuntu2.1) ...
+#7 51.83 Selecting previously unselected package media-types.
+#7 51.83 Preparing to unpack .../media-types_10.1.0_all.deb ...
+#7 51.84 Unpacking media-types (10.1.0) ...
+#7 51.90 Selecting previously unselected package libpython3.12-stdlib:amd64.
+#7 51.90 Preparing to unpack 
+.../libpython3.12-stdlib_3.12.3-1ubuntu0.18_amd64.deb ...
+#7 51.91 Unpacking libpython3.12-stdlib:amd64 (3.12.3-1ubuntu0.18) ...
+#7 52.11 Selecting previously unselected package python3.12.
+#7 52.12 Preparing to unpack .../python3.12_3.12.3-1ubuntu0.18_amd64.deb ...
+#7 52.13 Unpacking python3.12 (3.12.3-1ubuntu0.18) ...
+#7 52.18 Selecting previously unselected package libpython3-stdlib:amd64.
+#7 52.19 Preparing to unpack .../libpython3-stdlib_3.12.3-0ubuntu2.1_amd64.deb 
+...
+#7 52.20 Unpacking libpython3-stdlib:amd64 (3.12.3-0ubuntu2.1) ...
+#7 52.26 Setting up python3-minimal (3.12.3-0ubuntu2.1) ...
+#7 52.55 Selecting previously unselected package python3.
+#7 52.55 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 18654 files and directories currently installed.)
+#7 52.57 Preparing to unpack .../python3_3.12.3-0ubuntu2.1_amd64.deb ...
+#7 52.59 Unpacking python3 (3.12.3-0ubuntu2.1) ...
+#7 52.67 Selecting previously unselected package nodejs.
+#7 52.67 Preparing to unpack .../nodejs_20.20.2-1nodesource1_amd64.deb ...
+#7 52.69 Unpacking nodejs (20.20.2-1nodesource1) ...
+#7 62.76 Setting up media-types (10.1.0) ...
+#7 65.01 Setting up libpython3.12-stdlib:amd64 (3.12.3-1ubuntu0.18) ...
+#7 67.35 Setting up python3.12 (3.12.3-1ubuntu0.18) ...
+#7 71.75 Setting up libpython3-stdlib:amd64 (3.12.3-0ubuntu2.1) ...
+#7 73.54 Setting up python3 (3.12.3-0ubuntu2.1) ...
+#7 76.41 Setting up nodejs (20.20.2-1nodesource1) ...
+#7 DONE 98.6s
+#8 [4/7] RUN git clone --depth 1 https://github.com/nodejs/llhttp /src/llhttp
+#8 0.349 Cloning into '/src/llhttp'...
+#8 DONE 2.1s
+#9 [5/7] COPY build.sh /src/
+#9 DONE 0.1s
+#10 [6/7] WORKDIR /src/llhttp
+#10 DONE 0.1s
+#11 [7/7] COPY . /OSS_CRS_PROJ_PATH
+#11 DONE 0.1s
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 7.0s done
+#12 exporting manifest 
+sha256:419ee30e9ab90d1f3ee6e01b1006dba33e35a71f27699b003b03567dd7a02d65 0.0s 
+done
+#12 exporting config 
+sha256:c782f3a34de87bf89ac131cd6ac16d1c0c6036c0b8e072a7cd90b03f229e9635 0.0s 
+done
+#12 exporting attestation manifest 
+sha256:a611b363ac3f6c27f2ecbcd72df15a43eb83052145634679edc5099d1eafdb01 0.1s 
+done
+#12 exporting manifest list 
+sha256:4e28516261695fa016e5b6d2d3cd0dac20d03b7d84a536a7a9025af16fb05166
+#12 exporting manifest list 
+sha256:4e28516261695fa016e5b6d2d3cd0dac20d03b7d84a536a7a9025af16fb05166 0.0s 
+done
+#12 naming to docker.io/library/llhttp:f22587c1572a done
+#12 unpacking to docker.io/library/llhttp:f22587c1572a
+#12 unpacking to docker.io/library/llhttp:f22587c1572a 15.7s done
+#12 DONE 23.3s
+OK Build docker image (plain)
+CRS Compose Build Target
+START crs-libfuzzer
+START build
+START Prepare docker compose file
+OK Prepare docker compose file
+START Prepare docker images defined in docker compose file
+Info: Building Docker images with docker-compose
+Command: docker compose -p crs_phygipyjlb -f /tmp/cixugnx2b0/docker-compose.yaml
+build
+CWD: .
+ Image crs_phygipyjlb-target_builder Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 904B done
+#1 DONE 0.0s
+#2 [internal] load build definition from builder.Dockerfile
+#2 transferring dockerfile: 356B done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG $target_base_image 
+results in empty or invalid base image name (line 2)
+#2 DONE 0.0s
+#3 [internal] load metadata for docker.io/library/oss-crs-deps:latest
+#3 DONE 0.1s
+#4 [internal] load metadata for docker.io/library/llhttp:f22587c1572a
+#4 DONE 0.1s
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+#6 [internal] load build context
+#6 transferring context: 139B done
+#6 DONE 0.0s
+#7 FROM 
+docker.io/library/oss-crs-deps:latest@sha256:ed4e2610358853559b03798617412e92a8c
+a2c401f473abcc2f1d6e5ec3c9ec4
+#7 resolve 
+docker.io/library/oss-crs-deps:latest@sha256:ed4e2610358853559b03798617412e92a8c
+a2c401f473abcc2f1d6e5ec3c9ec4 0.1s done
+#7 DONE 0.1s
+#8 [stage-0 1/5] FROM 
+docker.io/library/llhttp:f22587c1572a@sha256:4e28516261695fa016e5b6d2d3cd0dac20d
+03b7d84a536a7a9025af16fb05166
+#8 resolve 
+docker.io/library/llhttp:f22587c1572a@sha256:4e28516261695fa016e5b6d2d3cd0dac20d
+03b7d84a536a7a9025af16fb05166 0.1s done
+#8 DONE 0.4s
+#9 [stage-0 2/5] COPY --from=oss-crs-deps /nix/store /nix/store
+#9 DONE 4.5s
+#10 [stage-0 3/5] COPY --from=oss-crs-deps /usr/local/bin/libCRS 
+/usr/local/bin/libCRS
+#10 DONE 0.1s
+#11 [stage-0 4/5] COPY --from=oss-crs-deps /usr/local/bin/rsync 
+/usr/local/bin/rsync
+#11 DONE 0.1s
+#12 [stage-0 5/5] COPY bin/compile_target /usr/local/bin/compile_target
+#12 DONE 0.1s
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 11.6s done
+#13 exporting manifest 
+sha256:1f6a862fe1da05a3f0e426f4ba5ee6136204277219bdbbf25c43800fa43c0e91 0.0s 
+done
+#13 exporting config 
+sha256:197394f647a5c18998dfd2e635cd45d0826d17e69f94e944c2af1897d91795ba 0.0s 
+done
+#13 exporting attestation manifest 
+sha256:46e9f17377b73c7d873e5c3c5fbb8e5c3d2cde894c0e5f25d3fe1d4f3f2f76da 0.1s 
+done
+#13 exporting manifest list 
+sha256:21fbf4856d30fc86deea77fa10a48e7801ca143b4193ba599bb9eaa79a5b9047
+#13 exporting manifest list 
+sha256:21fbf4856d30fc86deea77fa10a48e7801ca143b4193ba599bb9eaa79a5b9047 0.0s 
+done
+#13 naming to docker.io/library/crs_phygipyjlb-target_builder:latest done
+#13 unpacking to docker.io/library/crs_phygipyjlb-target_builder:latest
+#13 unpacking to docker.io/library/crs_phygipyjlb-target_builder:latest 10.4s 
+done
+#13 DONE 24.2s
+#14 resolving provenance for metadata file
+#14 DONE 0.1s
+ Image crs_phygipyjlb-target_builder Built
+OK Prepare docker images defined in docker compose file
+START Build target by executing the docker compose
+Command: docker inspect --format {{json .RootFS.Layers}} 
+crs_phygipyjlb-target_builder
+CWD: .
+["sha256:9d592720ced4a7a4ddf16adef8a126e4c8c49f22114de769343320b37674321e","sha2
+56:f137cec4115e8d563d8d67e2ada5f2aa6690183a211e081fe87294756101963b","sha256:29c
+4df307c3cd5b3ff839b7f40c54e93f6362731b59a496681f00abde0f5d2f2","sha256:bf8e24157
+efbed114c15455f2b0b4a1e7ff201c0885827f512d8747998d569da","sha256:4ac49bc0bbf349c
+a7f0775025fed01fc27299255c0355019f837d0e2a2dc30d1","sha256:c9e5fb47caef2c3a0bf80
+bab3346484f350405ffd2168c0b4778ac2b8c272931","sha256:7caaf1f8733da575fc66ecc74e5
+198cecbd0bbeea107dda549705621ed8ca019","sha256:ea518e37666e709c85998a7e17c9f7710
+4945c767ddc2679a789c8e2828cd80a","sha256:dec745c2b9513381eeb46897fec4bfc0391b26f
+0d6e07ab15dd42c33089c49d4","sha256:524088352c40554fd3f8d74569b3aa1afa5ef89b08195
+438ef5c55cca707c88a","sha256:92be6ae9644b94f3c9301158bd390e8360220c1c5dab8e1d774
+033e8866082b6","sha256:f3866088fe7c7a081417c7817379259a6885c15bf201a654542353f00
+057119c","sha256:2ecd9110d8f92cf3002c3001dca01091083efea8b23539068a06722cecd671e
+f","sha256:8d88082b13023ab43fc6b795f43950f10dfd76afdac2907a90488cc5dd9b7cbf","sh
+a256:5be6c8561af1a21b02d34c160474a3e23048f85eb16ec3a9a62478566f37876e","sha256:5
+712f4aba7e5793f5b9b23230baa561dd36f4b62623a523bf22a28834377afb5","sha256:46eb858
+68bce678c2872d8d93a1b206a2fd14bf112d216354a52e849e8f172ff","sha256:2a12e0fcac590
+48585aca6a00dd797aecedba4d683335c7e0f2d1cce41f0d53c","sha256:87dbf7de43469402f8a
+adf5d86948a29ff78f1cb30bdb7edceab9e8839f4fbb1","sha256:8195689dcd2d6cde8040664c0
+fb71e48a86ae51025f1e51f20039d037ccb2714","sha256:58d19d8202afe8cb2c5aab930473fda
+3d1a7ac722c974ce81f633b0b0b8fd282","sha256:d0dfb7bed131ce7d005621bf14c4d411e5361
+479dd55acede4c3f3e55b1a431f","sha256:1d73ae8d8cb9607242827e9b0e42000d23a09b151d1
+b0b2b270625aa9f64a620","sha256:aaaf7ac93d5b2df487e052c310372e5e38b3e4a06cf7b51cd
+f2b2c7cf117dadd","sha256:62e2ab4acbd6c23de04140be34522dc64e5c8033af3e82ea795c09f
+159f9c860","sha256:e14c5653d9099b1a2eabc3596a843fb8ee188de0aadb4933f60babc28eb32
+d8e","sha256:f9bbd9995de1b446878912d6b773e3a0803d1ba2669782f734cf044b694ded53","
+sha256:deaf704dcace8790bb7ba305e4cd99299ba751ecc1ee4be3743e21270d36b212","sha256
+:4632fe42aa2dc1f3096c2216d523a4cad6bee20f7636a7b882019e6b55f4fc41","sha256:2f974
+1f47f31c72a4e9c97e4477dcf8e4e650be6fa358844590808007874cd29","sha256:2d42a09f0d5
+54fc2686ed1666494a0fa34bbeeac92c8e2700fa397a783cf684e","sha256:e62b5f718b8603040
+58406ddf15ce73078285a2b85f2161e03fa532a22a765c6","sha256:03c439a625539699b9a7932
+82f72bd2c259a796f3cf578d08708ba88eaf2af40","sha256:755dd4b22d7b9d72e59f91d386801
+83d495b9fea9fa6399fdf210651de3d14d6","sha256:185a565e8d487a44568af7ae8bf9b45399c
+4798c8417c5c0f1ac5470231addf1","sha256:a58d9472ce6c72d8685fd02ceec4ad02be6e95f8a
+46dbec6030491a981da4549","sha256:68741cc003bc3f951ae39210f11b6095ec9f8492f1dd2d9
+217e3bae944aa2a7a","sha256:ec1315a2c97f5ea88a2f5f719afe8c5a23acf050c6f6c7630ecb6
+82192d1544e","sha256:65e7481031af984bacc1cb2d3fb10c3e654240fe6f1adddc2dfbf87aae0
+9129c","sha256:dbc42a2b53030b8f779c528440bc50a9f7a64bb5a57f230e9d62ec571ca6d687"
+,"sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef","sha2
+56:741ba3d45b04d75ad6fd5b489d865293492976e8c7b34568571b323d6fd67a40","sha256:4a0
+3eb6f3556f8fee5b58645b4b52149058ea20a7106d37dcc2f1c88f186d02f","sha256:6247ebd63
+ad50ed2046437a6e6492e418f6f848cb9afedeb19d14ac80af78275","sha256:ce4c78440ad3189
+f58848bd62aa768b3ce555695e67e2cf424c5f25fb0e61ba5","sha256:8a1b5c15e13023d016b5f
+208b6177a5abe1886f11104d4ccfa884ca276a8fd80"]
+Info: Running service target_builder with docker-compose
+Command: docker compose -p crs_phygipyjlb -f /tmp/cixugnx2b0/docker-compose.yaml
+run --rm target_builder
+CWD: .
+ Network crs_phygipyjlb_default Creating
+ Network crs_phygipyjlb_default Created
+ Container crs_phygipyjlb-target_builder-run-84364f47ac70 Creating
+ Container crs_phygipyjlb-target_builder-run-84364f47ac70 Created
+---------------------------------------------------------------
+vm.mmap_rnd_bits = 28
+Compiling libFuzzer to /usr/lib/libFuzzingEngine.a...  done.
+---------------------------------------------------------------
+CC=clang
+CXX=clang++
+CFLAGS=-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link
+CXXFLAGS=-O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-stdlib=libc++
+RUSTFLAGS=--cfg fuzzing -Zsanitizer=address -Cdebuginfo=1 -Cforce-frame-pointers
+---------------------------------------------------------------
++ rm -rf '/work/*'
++ make clean
+rm -rf release/
+rm -rf build/
+rm -rf test/tmp
++ npm ci
+> llhttp@9.5.0 prepare
+> npm run clean && npm run build-ts
+> llhttp@9.5.0 clean
+> node --import tsx scripts/clean.ts
+> llhttp@9.5.0 build-ts
+> tsc
+added 145 packages, and audited 146 packages in 8s
+32 packages are looking for funding
+  run `npm fund` for details
+3 vulnerabilities (1 moderate, 2 high)
+Some issues need review, and may require choosing
+a different dependency.
+Run `npm audit` for details.
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
++ make build/libllhttp.a
++ yes
+node --import tsx bin/generate.ts
+clang -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-Os -g3 -Wall -Wextra -Wno-unused-parameter -fPIC -DLLHTTP_SSE42_DISPATCH 
+-Ibuild/ -c build/c/llhttp.c -o build/c/llhttp.o
+clang -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-Os -g3 -Wall -Wextra -Wno-unused-parameter -fPIC -DLLHTTP_SSE42_DISPATCH 
+-msse4.2 -Ibuild/ -c build/c/llhttp_sse42.c -o build/c/llhttp_sse42.o
+mkdir -p build/native
+clang -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-Os -g3 -Wall -Wextra -Wno-unused-parameter -fPIC -DLLHTTP_SSE42_DISPATCH 
+-Ibuild/ -c src/native/api.c -o build/native/api.o
+clang -O1   -fno-omit-frame-pointer   -gline-tables-only   
+-Wno-error=incompatible-function-pointer-types   -Wno-error=int-conversion   
+-Wno-error=deprecated-declarations   -Wno-error=implicit-function-declaration   
+-Wno-error=implicit-int   -Wno-error=unknown-warning-option   
+-Wno-error=vla-cxx-extension   -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-Os -g3 -Wall -Wextra -Wno-unused-parameter -fPIC -DLLHTTP_SSE42_DISPATCH 
+-Ibuild/ -c src/native/http.c -o build/native/http.o
+ar rcs build/libllhttp.a build/c/llhttp.o build/c/llhttp_sse42.o 
+build/native/api.o build/native/http.o
++ clang -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-c ./test/fuzzers/fuzz_parser.c -I./build/ ./build/libllhttp.a -o 
+/work/fuzz_parser.o
+clang: warning: ./build/libllhttp.a: 'linker' input unused 
+[-Wunused-command-line-argument]
+./test/fuzzers/fuzz_parser.c:42:27: warning: passing 'const uint8_t *' (aka 
+'const unsigned char *') to parameter of type 'const char *' converts between 
+pointers to integer types where one is of the unique plain 'char' type and the 
+other is not [-Wpointer-sign]
+   42 |   llhttp_execute(&parser, data, size);
+      |                           ^~~~
+./build/llhttp.h:681:61: note: passing argument to parameter 'data' here
+  681 | llhttp_errno_t llhttp_execute(llhttp_t* parser, const char* data, size_t
+len);
+      |                                                             ^
+1 warning generated.
++ clang++ -O1 -fno-omit-frame-pointer -gline-tables-only 
+-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion 
+-Wno-error=deprecated-declarations -Wno-error=implicit-function-declaration 
+-Wno-error=implicit-int -Wno-error=unknown-warning-option 
+-Wno-error=vla-cxx-extension -DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION 
+-fsanitize=address -fsanitize-address-use-after-scope -fsanitize=fuzzer-no-link 
+-stdlib=libc++ -fsanitize=fuzzer -fuse-ld=lld -I./build/ ./build/libllhttp.a 
+/work/fuzz_parser.o -o /out/fuzz_parser
+OK Build target by executing the docker compose
+START Check outputs
+START 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/
+address/builds/17968751381yvq63/crs/crs-libfuzzer/llhttp_f22587c1572a/BUILD_OUT_
+DIR/build
+OK 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/
+address/builds/17968751381yvq63/crs/crs-libfuzzer/llhttp_f22587c1572a/BUILD_OUT_
+DIR/build
+OK Check outputs
+START Tag builder image
+Command: docker tag crs_phygipyjlb-target_builder 
+oss-crs-builder:crs-libfuzzer-build-17968751381yvq63
+CWD: .
+OK Tag builder image
+START 🧹 Cleanup Docker Compose
+Info: Stopping and removing containers with docker-compose down
+Command: docker compose down -v --rmi local --remove-orphans
+CWD: /tmp/cixugnx2b0
+OK 🧹 Cleanup Docker Compose
+OK build
+OK crs-libfuzzer
+uv run oss-crs build-target --compose-file ../compose/crs-libfuzzer-4cpu.yaml  2.57s user 1.50s system 1% cpu 6:22.43 total

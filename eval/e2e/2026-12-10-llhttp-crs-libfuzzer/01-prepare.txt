@@ -1,0 +1,907 @@
+Init CRS: crs-libfuzzer
+START Cloning CRS repository
+Command: git clone --recurse-submodules --branch main 
+https://github.com/Team-Atlanta/crs-libfuzzer.git 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32/
+../crs_src/crs-libfuzzer
+CWD: .
+Cloning into 
+'<lab>/oss-crs/.oss-crs-workdir/crs_compose/43e5a06b0d32
+/../crs_src/crs-libfuzzer'...
+OK Cloning CRS repository
+CRS Compose Prepare
+START oss-crs-infra
+OK oss-crs-infra
+START mcp-servers
+OK mcp-servers
+START crs-libfuzzer
+START run image: fuzzer
+Info: Module: fuzzer
+Image: oss-crs-runner:crs-libfuzzer-fuzzer
+Command: docker buildx build -f 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/crs_src/crs-l
+ibfuzzer/oss-crs/dockerfiles/runner.Dockerfile -t 
+oss-crs-runner:crs-libfuzzer-fuzzer --build-context 
+libcrs=<lab>/oss-crs/libCRS --load --build-arg 
+crs_version=1.0.0 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/crs_src/crs-l
+ibfuzzer
+CWD: 
+<lab>/oss-crs/.oss-crs-workdir/crs_compose/crs_src/crs-l
+ibfuzzer
+#0 building with "default" instance using docker driver
+#1 [internal] load build definition from runner.Dockerfile
+#1 transferring dockerfile: 439B done
+#1 DONE 0.0s
+#2 [context libcrs] load .dockerignore
+#2 transferring libcrs: 78B done
+#2 DONE 0.0s
+#3 [internal] load metadata for gcr.io/oss-fuzz-base/base-runner:latest
+#3 DONE 23.6s
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.1s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [context libcrs] load from client
+#6 DONE 0.0s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 ...
+#5 [internal] load build context
+#5 transferring context: 2.22kB done
+#5 DONE 0.1s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 resolve 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487 0.0s done
+#7 ...
+#6 [context libcrs] load from client
+#6 transferring libcrs: 175.17kB done
+#6 DONE 0.1s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 DONE 0.8s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 sha256:216dbbedec104337a82b3140af02073be616bd2e71c5391fd67fc51e6a738718 0B / 
+26.08kB 0.2s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 0B / 
+46.34MB 0.2s
+#7 sha256:35ba2c16c77ed89b7200adcd441a8c63da519d84d860f7737191ec6a8fadca8b 0B / 
+321.23kB 0.2s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 0B / 
+13.37MB 0.2s
+#7 sha256:216dbbedec104337a82b3140af02073be616bd2e71c5391fd67fc51e6a738718 
+26.08kB / 26.08kB 0.8s done
+#7 sha256:234b440cdf4c8da2e6dda145a1ed6e1f7adf1be0343a48b48903a21f0fa4a5a7 0B / 
+371B 0.2s
+#7 sha256:234b440cdf4c8da2e6dda145a1ed6e1f7adf1be0343a48b48903a21f0fa4a5a7 371B 
+/ 371B 0.6s
+#7 sha256:234b440cdf4c8da2e6dda145a1ed6e1f7adf1be0343a48b48903a21f0fa4a5a7 371B 
+/ 371B 0.9s done
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 0B / 
+7.42MB 0.2s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+3.15MB / 46.34MB 2.4s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+6.29MB / 46.34MB 2.6s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+11.53MB / 46.34MB 2.9s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+14.68MB / 46.34MB 3.0s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+1.05MB / 13.37MB 3.0s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+18.87MB / 46.34MB 3.3s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+23.07MB / 46.34MB 3.5s
+#7 sha256:35ba2c16c77ed89b7200adcd441a8c63da519d84d860f7737191ec6a8fadca8b 
+321.23kB / 321.23kB 3.3s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+3.15MB / 13.37MB 3.3s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+4.19MB / 13.37MB 3.5s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+27.26MB / 46.34MB 3.8s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+7.34MB / 13.37MB 3.6s
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 0B / 
+7.42MB 5.3s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+27.26MB / 46.34MB 8.9s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+7.34MB / 13.37MB 8.7s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+31.46MB / 46.34MB 9.6s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+10.49MB / 13.37MB 9.6s
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 
+6.29MB / 7.42MB 7.8s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+35.30MB / 46.34MB 9.9s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+13.37MB / 13.37MB 9.8s
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 
+7.42MB / 7.42MB 8.0s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+37.75MB / 46.34MB 10.1s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+41.94MB / 46.34MB 10.2s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+45.09MB / 46.34MB 10.4s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+13.37MB / 13.37MB 14.9s
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 
+7.42MB / 7.42MB 13.1s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+46.34MB / 46.34MB 15.5s
+#7 sha256:35ba2c16c77ed89b7200adcd441a8c63da519d84d860f7737191ec6a8fadca8b 
+321.23kB / 321.23kB 13.1s done
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 0B / 
+81.26MB 0.2s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+13.37MB / 13.37MB 20.0s
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 
+7.42MB / 7.42MB 18.2s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+46.34MB / 46.34MB 20.6s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+4.19MB / 81.26MB 2.4s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+11.53MB / 81.26MB 3.8s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+17.83MB / 81.26MB 4.1s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+24.12MB / 81.26MB 4.4s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+30.41MB / 81.26MB 4.7s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+37.75MB / 81.26MB 5.0s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+44.04MB / 81.26MB 5.3s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+49.28MB / 81.26MB 5.6s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+54.53MB / 81.26MB 5.9s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+61.87MB / 81.26MB 6.2s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+13.37MB / 13.37MB 25.1s
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 
+7.42MB / 7.42MB 23.3s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+68.16MB / 81.26MB 6.5s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+72.35MB / 81.26MB 6.6s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+77.59MB / 81.26MB 6.9s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+46.34MB / 46.34MB 25.7s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+13.37MB / 13.37MB 30.2s
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 
+7.42MB / 7.42MB 28.4s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+81.26MB / 81.26MB 12.0s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+46.34MB / 46.34MB 30.8s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+13.37MB / 13.37MB 35.3s
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 
+7.42MB / 7.42MB 33.5s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+81.26MB / 81.26MB 17.1s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+46.34MB / 46.34MB 35.9s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+13.37MB / 13.37MB 40.4s
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 
+7.42MB / 7.42MB 38.6s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+81.26MB / 81.26MB 22.2s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+46.34MB / 46.34MB 41.0s
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+13.37MB / 13.37MB 45.4s
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 
+7.42MB / 7.42MB 43.6s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+81.26MB / 81.26MB 27.2s
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+46.34MB / 46.34MB 46.0s
+#7 sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 
+7.42MB / 7.42MB 47.2s done
+#7 sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 
+13.37MB / 13.37MB 49.2s done
+#7 sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 
+46.34MB / 46.34MB 49.3s done
+#7 sha256:ac88983e915b846b5178f3e254964c069d32116d6f0a5ed91f0a551b550bca01 0B / 
+785B 0.2s
+#7 sha256:0c32a1a53d01abab6f73468ff8d55219ff156d540cd4f4de8a2858bb4877a995 0B / 
+759.28kB 0.2s
+#7 sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 
+81.26MB / 81.26MB 30.7s done
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 0B / 
+139.23MB 0.2s
+#7 sha256:d103e4d841519e32ddad6dc963a02b782ad4e1184b834d82710efa974286a474 0B / 
+978B 0.2s
+#7 sha256:ac88983e915b846b5178f3e254964c069d32116d6f0a5ed91f0a551b550bca01 785B 
+/ 785B 0.7s done
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 0B / 
+117.66MB 0.2s
+#7 sha256:d103e4d841519e32ddad6dc963a02b782ad4e1184b834d82710efa974286a474 978B 
+/ 978B 1.4s done
+#7 sha256:6151f74e62c724be706193f7d406bc9e7c4262e46b8231a675ce61a3322eef46 0B / 
+1.01kB 0.2s
+#7 sha256:0c32a1a53d01abab6f73468ff8d55219ff156d540cd4f4de8a2858bb4877a995 
+759.28kB / 759.28kB 2.3s
+#7 sha256:6151f74e62c724be706193f7d406bc9e7c4262e46b8231a675ce61a3322eef46 
+1.01kB / 1.01kB 0.6s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+6.29MB / 117.66MB 2.4s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+12.58MB / 117.66MB 2.7s
+#7 sha256:6151f74e62c724be706193f7d406bc9e7c4262e46b8231a675ce61a3322eef46 
+1.01kB / 1.01kB 1.3s done
+#7 sha256:a4ae2c305e397d359ec9ebb235ddc23ea4ebb65a6e7849ce12eab76a7dd9ca0f 0B / 
+9.29kB 0.2s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+7.34MB / 139.23MB 3.5s
+#7 sha256:0c32a1a53d01abab6f73468ff8d55219ff156d540cd4f4de8a2858bb4877a995 
+759.28kB / 759.28kB 3.5s done
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+20.97MB / 117.66MB 3.3s
+#7 sha256:a4ae2c305e397d359ec9ebb235ddc23ea4ebb65a6e7849ce12eab76a7dd9ca0f 
+9.29kB / 9.29kB 0.6s
+#7 sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a 0B / 
+5.99MB 0.2s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+14.68MB / 139.23MB 4.1s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+27.26MB / 117.66MB 3.8s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+24.12MB / 139.23MB 4.7s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+34.60MB / 117.66MB 4.2s
+#7 sha256:a4ae2c305e397d359ec9ebb235ddc23ea4ebb65a6e7849ce12eab76a7dd9ca0f 
+9.29kB / 9.29kB 1.2s done
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 0B / 
+36.64MB 0.2s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+32.51MB / 139.23MB 5.1s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+40.89MB / 117.66MB 4.5s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+40.89MB / 139.23MB 5.6s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+48.23MB / 117.66MB 5.0s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+49.28MB / 139.23MB 6.0s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+56.62MB / 117.66MB 5.4s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+63.96MB / 117.66MB 5.9s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+58.72MB / 139.23MB 6.8s
+#7 sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a 
+1.05MB / 5.99MB 3.0s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+71.30MB / 117.66MB 6.3s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+67.11MB / 139.23MB 7.4s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+79.69MB / 117.66MB 6.8s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+2.10MB / 36.64MB 2.6s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+74.45MB / 139.23MB 7.8s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+87.70MB / 117.66MB 7.2s
+#7 sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a 
+2.10MB / 5.99MB 4.1s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+81.79MB / 139.23MB 8.3s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+95.42MB / 117.66MB 7.7s
+#7 sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a 
+3.15MB / 5.99MB 4.7s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+4.19MB / 36.64MB 3.6s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+103.81MB / 117.66MB 8.1s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+112.20MB / 117.66MB 8.6s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+6.29MB / 36.64MB 4.4s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+90.18MB / 139.23MB 9.3s
+#7 sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a 
+4.19MB / 5.99MB 5.6s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+97.52MB / 139.23MB 10.1s
+#7 sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a 
+5.24MB / 5.99MB 6.5s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+9.44MB / 36.64MB 5.4s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+106.95MB / 139.23MB 10.5s
+#7 sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a 
+5.99MB / 5.99MB 6.8s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+114.17MB / 139.23MB 10.8s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+11.53MB / 36.64MB 6.0s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+122.68MB / 139.23MB 11.3s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+13.63MB / 36.64MB 6.5s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+16.78MB / 36.64MB 6.8s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+131.07MB / 139.23MB 11.7s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+18.87MB / 36.64MB 6.9s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+20.97MB / 36.64MB 7.1s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+24.12MB / 36.64MB 7.2s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+139.23MB / 139.23MB 12.2s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+26.21MB / 36.64MB 7.4s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+29.36MB / 36.64MB 7.5s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+32.51MB / 36.64MB 7.7s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+35.65MB / 36.64MB 7.8s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+117.66MB / 117.66MB 13.7s
+#7 sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a 
+5.99MB / 5.99MB 11.9s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+139.23MB / 139.23MB 17.3s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+36.64MB / 36.64MB 12.9s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+117.66MB / 117.66MB 18.8s
+#7 sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a 
+5.99MB / 5.99MB 17.0s
+#7 sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 
+117.66MB / 117.66MB 21.3s done
+#7 sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a 
+5.99MB / 5.99MB 18.2s done
+#7 sha256:f02e7450eb0dae6b445cb229dd7de9634bacc000db80b9d94579998d1a2bbe09 0B / 
+802B 0.2s
+#7 sha256:b5ee979fe21d1d3660aff7e5c250b5a8ed476df8e6ae9fefd6d9202248bfc140 0B / 
+4.00kB 0.2s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+139.23MB / 139.23MB 22.4s
+#7 sha256:b5ee979fe21d1d3660aff7e5c250b5a8ed476df8e6ae9fefd6d9202248bfc140 
+4.00kB / 4.00kB 0.6s
+#7 sha256:f02e7450eb0dae6b445cb229dd7de9634bacc000db80b9d94579998d1a2bbe09 802B 
+/ 802B 0.6s done
+#7 sha256:b5ee979fe21d1d3660aff7e5c250b5a8ed476df8e6ae9fefd6d9202248bfc140 
+4.00kB / 4.00kB 0.7s done
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+36.64MB / 36.64MB 18.0s
+#7 sha256:f9165d67fac2d1369851de8c6df3ca4653b6f095e005971d9c51103d98f34dcf 0B / 
+335B 0.2s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 0B / 
+43.22MB 0.2s
+#7 sha256:f9165d67fac2d1369851de8c6df3ca4653b6f095e005971d9c51103d98f34dcf 335B 
+/ 335B 0.6s done
+#7 sha256:2ae3d02bf9cd61c4cf7add9c6ffe821282346a7cf6f6bddca021fa6db0c38419 0B / 
+218.79kB 0.2s
+#7 sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 
+139.23MB / 139.23MB 23.4s done
+#7 sha256:88ad13eebc6ab07f73383079609c903ec43642216337b875565fb86eaf08f74e 0B / 
+7.34MB 0.2s
+#7 sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 
+36.64MB / 36.64MB 19.0s done
+#7 sha256:6407698c5745f7c90474f8f5dc3f7af91f5c50bd91844741bcc251848fcf7c52 0B / 
+2.96kB 0.2s
+#7 sha256:2ae3d02bf9cd61c4cf7add9c6ffe821282346a7cf6f6bddca021fa6db0c38419 
+218.79kB / 218.79kB 1.8s
+#7 sha256:6407698c5745f7c90474f8f5dc3f7af91f5c50bd91844741bcc251848fcf7c52 
+2.96kB / 2.96kB 1.2s
+#7 sha256:88ad13eebc6ab07f73383079609c903ec43642216337b875565fb86eaf08f74e 
+1.05MB / 7.34MB 2.1s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+3.15MB / 43.22MB 3.5s
+#7 sha256:88ad13eebc6ab07f73383079609c903ec43642216337b875565fb86eaf08f74e 
+6.29MB / 7.34MB 2.7s
+#7 sha256:88ad13eebc6ab07f73383079609c903ec43642216337b875565fb86eaf08f74e 
+7.34MB / 7.34MB 2.9s
+#7 sha256:6407698c5745f7c90474f8f5dc3f7af91f5c50bd91844741bcc251848fcf7c52 
+2.96kB / 2.96kB 1.6s done
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+6.29MB / 43.22MB 6.0s
+#7 sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 0B / 
+7.57MB 0.2s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+9.44MB / 43.22MB 7.4s
+#7 sha256:2ae3d02bf9cd61c4cf7add9c6ffe821282346a7cf6f6bddca021fa6db0c38419 
+218.79kB / 218.79kB 6.9s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+13.63MB / 43.22MB 8.0s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+18.87MB / 43.22MB 8.3s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+22.02MB / 43.22MB 8.4s
+#7 sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 
+1.05MB / 7.57MB 2.3s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+25.17MB / 43.22MB 8.6s
+#7 sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 
+2.10MB / 7.57MB 2.4s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+28.31MB / 43.22MB 8.7s
+#7 sha256:88ad13eebc6ab07f73383079609c903ec43642216337b875565fb86eaf08f74e 
+7.34MB / 7.34MB 8.0s
+#7 sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 
+3.15MB / 7.57MB 2.6s
+#7 sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 
+6.29MB / 7.57MB 2.7s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+33.55MB / 43.22MB 9.0s
+#7 sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 
+7.57MB / 7.57MB 2.9s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+37.75MB / 43.22MB 9.2s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+41.94MB / 43.22MB 9.5s
+#7 sha256:88ad13eebc6ab07f73383079609c903ec43642216337b875565fb86eaf08f74e 
+7.34MB / 7.34MB 13.1s
+#7 sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 
+7.57MB / 7.57MB 8.0s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+43.22MB / 43.22MB 14.6s
+#7 sha256:88ad13eebc6ab07f73383079609c903ec43642216337b875565fb86eaf08f74e 
+7.34MB / 7.34MB 18.2s
+#7 sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 
+7.57MB / 7.57MB 13.1s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+43.22MB / 43.22MB 19.7s
+#7 sha256:2ae3d02bf9cd61c4cf7add9c6ffe821282346a7cf6f6bddca021fa6db0c38419 
+218.79kB / 218.79kB 17.7s done
+#7 sha256:140f34bfdd6463df2ed6475a84bb8b8a777924453fe94450194d25748d1533ef 0B / 
+2.35MB 0.2s
+#7 sha256:88ad13eebc6ab07f73383079609c903ec43642216337b875565fb86eaf08f74e 
+7.34MB / 7.34MB 23.3s
+#7 sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 
+7.57MB / 7.57MB 18.2s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+43.22MB / 43.22MB 24.8s
+#7 sha256:140f34bfdd6463df2ed6475a84bb8b8a777924453fe94450194d25748d1533ef 
+1.18MB / 2.35MB 2.6s
+#7 sha256:140f34bfdd6463df2ed6475a84bb8b8a777924453fe94450194d25748d1533ef 
+2.35MB / 2.35MB 2.7s
+#7 sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 
+7.57MB / 7.57MB 23.2s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+43.22MB / 43.22MB 29.8s
+#7 sha256:140f34bfdd6463df2ed6475a84bb8b8a777924453fe94450194d25748d1533ef 
+2.35MB / 2.35MB 7.8s
+#7 sha256:88ad13eebc6ab07f73383079609c903ec43642216337b875565fb86eaf08f74e 
+7.34MB / 7.34MB 28.9s done
+#7 sha256:4710603a1361c54758579dd33fb7d2218380c2514444e6cf9a6cc90ff12c5e90 0B / 
+175B 0.2s
+#7 sha256:4710603a1361c54758579dd33fb7d2218380c2514444e6cf9a6cc90ff12c5e90 175B 
+/ 175B 2.3s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+43.22MB / 43.22MB 34.9s
+#7 sha256:140f34bfdd6463df2ed6475a84bb8b8a777924453fe94450194d25748d1533ef 
+2.35MB / 2.35MB 12.9s
+#7 sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 
+7.57MB / 7.57MB 31.5s done
+#7 sha256:4710603a1361c54758579dd33fb7d2218380c2514444e6cf9a6cc90ff12c5e90 175B 
+/ 175B 7.4s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+43.22MB / 43.22MB 40.0s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 0B / 
+102.32MB 0.2s
+#7 sha256:140f34bfdd6463df2ed6475a84bb8b8a777924453fe94450194d25748d1533ef 
+2.35MB / 2.35MB 18.0s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+6.29MB / 102.32MB 2.0s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+13.63MB / 102.32MB 2.3s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+19.92MB / 102.32MB 3.5s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+26.21MB / 102.32MB 3.8s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+34.60MB / 102.32MB 4.2s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+40.89MB / 102.32MB 4.5s
+#7 sha256:4710603a1361c54758579dd33fb7d2218380c2514444e6cf9a6cc90ff12c5e90 175B 
+/ 175B 12.5s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+48.23MB / 102.32MB 5.0s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+43.22MB / 43.22MB 45.1s
+#7 sha256:140f34bfdd6463df2ed6475a84bb8b8a777924453fe94450194d25748d1533ef 
+2.35MB / 2.35MB 23.1s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+55.57MB / 102.32MB 5.4s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+61.87MB / 102.32MB 5.9s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+68.16MB / 102.32MB 6.2s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+74.45MB / 102.32MB 6.5s
+#7 sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 
+43.22MB / 43.22MB 46.6s done
+#7 sha256:140f34bfdd6463df2ed6475a84bb8b8a777924453fe94450194d25748d1533ef 
+2.35MB / 2.35MB 24.4s done
+#7 sha256:4710603a1361c54758579dd33fb7d2218380c2514444e6cf9a6cc90ff12c5e90 175B 
+/ 175B 14.3s done
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+82.84MB / 102.32MB 6.9s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+90.18MB / 102.32MB 7.2s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+97.52MB / 102.32MB 7.7s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+102.32MB / 102.32MB 12.8s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+102.32MB / 102.32MB 17.9s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+102.32MB / 102.32MB 23.0s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+102.32MB / 102.32MB 28.1s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+102.32MB / 102.32MB 33.2s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+102.32MB / 102.32MB 38.3s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+102.32MB / 102.32MB 43.4s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+102.32MB / 102.32MB 48.5s
+#7 sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 
+102.32MB / 102.32MB 51.3s done
+#7 extracting 
+sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715
+#7 extracting 
+sha256:515326b9be8ea9f4c9c9ba68b07c597bc411adc906630edfab3b2ce59910e715 2.2s 
+done
+#7 DONE 166.1s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:4710603a1361c54758579dd33fb7d2218380c2514444e6cf9a6cc90ff12c5e90 0.0s 
+done
+#7 extracting 
+sha256:140f34bfdd6463df2ed6475a84bb8b8a777924453fe94450194d25748d1533ef 0.1s 
+done
+#7 extracting 
+sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef
+#7 extracting 
+sha256:639e5a72f7b159ac36a9c8cba8b6f7d9c1868cad0ac7018493d699b63c9f5eef 0.2s 
+done
+#7 DONE 166.3s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:6407698c5745f7c90474f8f5dc3f7af91f5c50bd91844741bcc251848fcf7c52 0.0s 
+done
+#7 extracting 
+sha256:88ad13eebc6ab07f73383079609c903ec43642216337b875565fb86eaf08f74e 0.1s 
+done
+#7 DONE 166.5s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:2ae3d02bf9cd61c4cf7add9c6ffe821282346a7cf6f6bddca021fa6db0c38419 0.1s 
+done
+#7 extracting 
+sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be
+#7 extracting 
+sha256:7d4fe1d8fc4816f508ffd4caf44aa37a7f17993c7fdb3a9e131b871e9383a1be 1.7s 
+done
+#7 DONE 168.3s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:f9165d67fac2d1369851de8c6df3ca4653b6f095e005971d9c51103d98f34dcf 0.1s 
+done
+#7 extracting 
+sha256:b5ee979fe21d1d3660aff7e5c250b5a8ed476df8e6ae9fefd6d9202248bfc140 0.0s 
+done
+#7 extracting 
+sha256:f02e7450eb0dae6b445cb229dd7de9634bacc000db80b9d94579998d1a2bbe09 0.0s 
+done
+#7 DONE 168.4s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1
+#7 extracting 
+sha256:114fe4db36bb41d2cb9e748cbef2c68f686cb2c6b96f4aedee3ae7059b44cee1 1.3s 
+done
+#7 DONE 169.7s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a
+#7 extracting 
+sha256:fbd8efbec4b8fa2503861dcc24a0a559ad9ce64892d771a73522949f538bfc9a 0.2s 
+done
+#7 DONE 169.9s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:a4ae2c305e397d359ec9ebb235ddc23ea4ebb65a6e7849ce12eab76a7dd9ca0f 0.0s 
+done
+#7 extracting 
+sha256:6151f74e62c724be706193f7d406bc9e7c4262e46b8231a675ce61a3322eef46 0.0s 
+done
+#7 extracting 
+sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6
+#7 extracting 
+sha256:bbf63b855bf7c181640c1dbd558743cc6fa054e888e407b9c9abc3ed2f7f2dc6 2.1s 
+done
+#7 DONE 172.0s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:d103e4d841519e32ddad6dc963a02b782ad4e1184b834d82710efa974286a474 0.0s 
+done
+#7 extracting 
+sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0
+#7 extracting 
+sha256:16ed7df83d43b12287c2e16d1837dc982cbd6b19ac89378c35ca4e3a5d86f4e0 2.7s 
+done
+#7 DONE 174.8s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:0c32a1a53d01abab6f73468ff8d55219ff156d540cd4f4de8a2858bb4877a995 0.0s 
+done
+#7 extracting 
+sha256:ac88983e915b846b5178f3e254964c069d32116d6f0a5ed91f0a551b550bca01 0.0s 
+done
+#7 extracting 
+sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c
+#7 extracting 
+sha256:40aa821fca745bb973d27426ecb2b6fe27c5340569be6d51c11e64454cbbc85c 4.4s 
+done
+#7 DONE 179.2s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876
+#7 extracting 
+sha256:f53dd57c48c44f2cc6210a92165e9abf7e28172bb16e641b4ff89e9ce032e876 done
+#7 DONE 178.2s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:234b440cdf4c8da2e6dda145a1ed6e1f7adf1be0343a48b48903a21f0fa4a5a7 0.0s 
+done
+#7 extracting 
+sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa
+#7 extracting 
+sha256:e50a2d508f323bba11903df6fb524d95cd37d18685bf392d1f25d9cddfb67caa 5.8s 
+done
+#7 extracting 
+sha256:35ba2c16c77ed89b7200adcd441a8c63da519d84d860f7737191ec6a8fadca8b
+#7 extracting 
+sha256:35ba2c16c77ed89b7200adcd441a8c63da519d84d860f7737191ec6a8fadca8b 1.9s 
+done
+#7 DONE 185.9s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8
+#7 extracting 
+sha256:6e81252ee65317290baf7e2ce7e25227afcd81e3e87b5e1198145c788a2929f8 43.9s 
+done
+#7 DONE 229.8s
+#7 [stage-0 1/5] FROM 
+gcr.io/oss-fuzz-base/base-runner:latest@sha256:ce455d1410ac8441f2663331b6a07993b
+ccc7e1b3f2eafa95a6c9d23cab45487
+#7 extracting 
+sha256:216dbbedec104337a82b3140af02073be616bd2e71c5391fd67fc51e6a738718
+#7 extracting 
+sha256:216dbbedec104337a82b3140af02073be616bd2e71c5391fd67fc51e6a738718 4.2s 
+done
+#7 DONE 234.0s
+#8 [stage-0 2/5] RUN apt-get update && apt-get install -y 
+--no-install-recommends inotify-tools     && rm -rf /var/lib/apt/lists/*
+#8 0.841 Hit:1 https://deb.nodesource.com/node_20.x nodistro InRelease
+#8 0.841 Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+#8 0.903 Get:3 http://security.ubuntu.com/ubuntu noble-security InRelease [126 
+kB]
+#8 3.063 Hit:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+#8 3.063 Hit:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+#8 6.735 Get:6 http://security.ubuntu.com/ubuntu noble-security/main amd64 
+Packages [1612 kB]
+#8 8.066 Get:7 http://security.ubuntu.com/ubuntu noble-security/universe amd64 
+Packages [1634 kB]
+#8 12.75 Fetched 3372 kB in 8s (403 kB/s)
+#8 12.75 Reading package lists...
+#8 13.69 Reading package lists...
+#8 14.58 Building dependency tree...
+#8 14.78 Reading state information...
+#8 15.03 The following additional packages will be installed:
+#8 15.03   libinotifytools0
+#8 15.07 The following NEW packages will be installed:
+#8 15.08   inotify-tools libinotifytools0
+#8 15.69 0 upgraded, 2 newly installed, 0 to remove and 0 not upgraded.
+#8 15.69 Need to get 54.5 kB of archives.
+#8 15.69 After this operation, 229 kB of additional disk space will be used.
+#8 15.69 Get:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 
+libinotifytools0 amd64 3.22.6.0-4 [22.4 kB]
+#8 16.18 Get:2 http://archive.ubuntu.com/ubuntu noble/universe amd64 
+inotify-tools amd64 3.22.6.0-4 [32.1 kB]
+#8 19.82 debconf: delaying package configuration, since apt-utils is not 
+installed
+#8 22.16 Fetched 54.5 kB in 2s (27.4 kB/s)
+#8 24.66 Selecting previously unselected package libinotifytools0:amd64.
+#8 24.66 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 22196 files and directories currently installed.)
+#8 24.68 Preparing to unpack .../libinotifytools0_3.22.6.0-4_amd64.deb ...
+#8 26.77 Unpacking libinotifytools0:amd64 (3.22.6.0-4) ...
+#8 26.33 Selecting previously unselected package inotify-tools.
+#8 26.33 Preparing to unpack .../inotify-tools_3.22.6.0-4_amd64.deb ...
+#8 26.83 Unpacking inotify-tools (3.22.6.0-4) ...
+#8 33.50 Setting up libinotifytools0:amd64 (3.22.6.0-4) ...
+#8 34.41 Setting up inotify-tools (3.22.6.0-4) ...
+#8 35.40 Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+#8 DONE 38.3s
+#9 [stage-0 3/5] COPY --from=libcrs . /libCRS
+#9 DONE 2.8s
+#10 [stage-0 4/5] RUN /libCRS/install.sh
+#10 3.232 downloading uv 0.13.13 x86_64-unknown-linux-gnu
+#10 4.524 installing to /root/.local/bin
+#10 4.532   uv
+#10 4.534   uvx
+#10 4.541 everything's installed!
+#10 4.953
+#10 4.953 To add $HOME/.local/bin to your PATH, either restart your shell or 
+run:
+#10 4.953
+#10 4.953     source $HOME/.local/bin/env (sh, bash, zsh)
+#10 4.953     source $HOME/.local/bin/env.fish (fish)
+#10 5.195 Get:1 https://deb.nodesource.com/node_20.x nodistro InRelease [12.1 
+kB]
+#10 5.286 Get:2 https://deb.nodesource.com/node_20.x nodistro/main amd64 
+Packages [14.7 kB]
+#10 5.792 Get:3 http://security.ubuntu.com/ubuntu noble-security InRelease [126 
+kB]
+#10 5.890 Get:4 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+#10 6.870 Get:5 http://security.ubuntu.com/ubuntu noble-security/main amd64 
+Packages [1612 kB]
+#10 7.284 Get:6 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 
+kB]
+#10 7.631 Get:7 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 
+kB]
+#10 7.980 Get:8 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages
+[117 kB]
+#10 8.071 Get:9 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages
+[331 kB]
+#10 8.163 Get:10 http://security.ubuntu.com/ubuntu noble-security/restricted 
+amd64 Packages [2442 kB]
+#10 8.375 Get:11 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages 
+[19.3 MB]
+#10 8.487 Get:12 http://security.ubuntu.com/ubuntu noble-security/universe amd64
+Packages [1634 kB]
+#10 8.647 Get:13 http://security.ubuntu.com/ubuntu noble-security/multiverse 
+amd64 Packages [68.4 kB]
+#10 10.65 Get:14 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages 
+[1808 kB]
+#10 10.80 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64
+Packages [61.2 kB]
+#10 10.81 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 
+Packages [2233 kB]
+#10 10.98 Get:17 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64
+Packages [2565 kB]
+#10 11.21 Get:18 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 
+Packages [1915 kB]
+#10 11.39 Get:19 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64
+Packages [36.3 kB]
+#10 11.40 Get:20 http://archive.ubuntu.com/ubuntu noble-backports/multiverse 
+amd64 Packages [669 B]
+#10 11.40 Get:21 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 
+Packages [49.0 kB]
+#10 13.32 Fetched 34.9 MB in 7s (5126 kB/s)
+#10 13.32 Reading package lists...
+#10 12.60 Reading package lists...
+#10 13.54 Building dependency tree...
+#10 13.78 Reading state information...
+#10 14.11 rsync is already the newest version (3.2.8-0ubuntu0.24.04.1).
+#10 14.11 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+#10 14.56 Resolved 7 packages in 360ms
+#10 14.56    Building libcrs @ file:///libCRS
+#10 16.36       Built libcrs @ file:///libCRS
+#10 16.37 Prepared 7 packages in 1.80s
+#10 16.46 Installed 7 packages in 88ms
+#10 16.46  + certifi==2026.11.20
+#10 16.46  + charset-normalizer==3.5.3
+#10 16.46  + idna==3.21
+#10 16.46  + libcrs==0.1.0 (from file:///libCRS)
+#10 16.46  + requests==2.34.2
+#10 16.46  + urllib3==2.8.0
+#10 16.46  + watchdog==7.1.1
+#10 16.46 Installed 1 executable: libCRS
+#10 16.61 Using Python 3.11.13 environment at: /usr/local
+#10 16.62 Resolved 7 packages in 5ms
+#10 16.62    Building libcrs @ file:///libCRS
+#10 17.26       Built libcrs @ file:///libCRS
+#10 17.27 Prepared 1 package in 650ms
+#10 17.28 Installed 7 packages in 8ms
+#10 17.28  + certifi==2026.11.20
+#10 17.28  + charset-normalizer==3.5.3
+#10 17.28  + idna==3.21
+#10 17.28  + libcrs==0.1.0 (from file:///libCRS)
+#10 17.28  + requests==2.34.2
+#10 17.28  + urllib3==2.8.0
+#10 17.28  + watchdog==7.1.1
+#10 DONE 40.1s
+#11 [stage-0 5/5] COPY ./run_fuzzer_wrapper.sh 
+/usr/local/bin/run_fuzzer_wrapper.sh
+#11 DONE 4.8s
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 13.6s done
+#12 exporting manifest 
+sha256:b48e4672b5832180be17a434ef51cae4e3cc5ac0fdaed693ab263c59382eabb2 0.0s 
+done
+#12 exporting config 
+sha256:faa1592415e6ade72845ef4cdcdeaad51d0f478d4977ba3367009036c962b764 0.0s 
+done
+#12 exporting attestation manifest 
+sha256:2276df12aa771c43a2388d4057ee3b0a3e863443e436c1a8634c78e0bed4f6b7 0.0s 
+done
+#12 exporting manifest list 
+sha256:94eb94ae727079d8227a5b65d9cfb0f7ccb18249780b626d602cc2358f191875
+#12 exporting manifest list 
+sha256:94eb94ae727079d8227a5b65d9cfb0f7ccb18249780b626d602cc2358f191875 0.0s 
+done
+#12 naming to docker.io/library/oss-crs-runner:crs-libfuzzer-fuzzer done
+#12 unpacking to docker.io/library/oss-crs-runner:crs-libfuzzer-fuzzer
+#12 unpacking to docker.io/library/oss-crs-runner:crs-libfuzzer-fuzzer 1.1s done
+#12 DONE 15.0s
+OK run image: fuzzer
+OK crs-libfuzzer
+uv run oss-crs prepare --compose-file ../compose/crs-libfuzzer-4cpu.yaml  4.57s user 2.91s system 0% cpu 15:07.46 total

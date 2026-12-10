@@ -1,0 +1,11 @@
+# crs-libfuzzer sized for a 4-CPU / ~16 GB Docker Desktop host (SPEC §6.3)
+run_env: local
+docker_registry: local
+
+oss_crs_infra:
+  cpuset: "0"
+  memory: "2G"
+
+crs-libfuzzer:
+  cpuset: "1-3"
+  memory: "8G"
