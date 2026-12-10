@@ -71,9 +71,26 @@ A finding is in scope when attacker-controlled bytes make the target:
 |---|---|---|---|
 | C1 | Crash or sanitizer report while parsing a request | ASan/UBSan report from the OSS-Fuzz harness or the server binary | 787, 125, 416, 190 |
 | C2 | Forward a request stream that the backend frames differently (CL.TE, TE.CL, TE.TE, CL.0, 0.CL, chunk-extension and chunk-size disagreements) | Differential: count and boundaries of requests seen by the target vs by each reference backend | 444 |
-| C3 | Forward a header or request line that RFC 9110/9112 requires to be rejected (bare LF, obs-fold, NUL/CR in field values, invalid field names, duplicate `Content-Length` with different values) | Normalized forwarded bytes vs a strict RFC 9112 reference | 444, 113 |
+| C3 | Accept or forward what RFC 9110/9112 requires a recipient to reject or rewrite (see the clause list below) | Normalized forwarded bytes vs a strict RFC 9112 reference | 444, 113 |
 | C4 | Downgrade an HTTP/2 or HTTP/3 request to HTTP/1.1 in a way that injects framing (pseudo-header or field value containing CR/LF, `content-length` mismatch with DATA frames) | Differential, same as C2, on the downgraded bytes | 444, 93 |
 | C5 | Reuse a backend connection after an incomplete or rejected request | Connection-level oracle: bytes from client A reach the backend inside client B's request | 444, 488 |
+
+C3 is limited to MUST-level rules, each cited in the finding:
+
+| Rule | Clause |
+|---|---|
+| Bare CR in a field line: invalid, or replace each CR with SP | RFC 9112 §2.2 |
+| Whitespace between the start line and the first field: reject, or consume the whitespace-preceded lines | RFC 9112 §2.2 |
+| Whitespace between a field name and the colon: reject with 400 | RFC 9112 §5.1 |
+| obs-fold in a request: reject with 400, or replace with SP before interpreting or forwarding | RFC 9112 §5.2 |
+| Request `Transfer-Encoding` where `chunked` is not the final coding: respond 400 and close | RFC 9112 §6.3 |
+| `Content-Length` with different values or an invalid value: unrecoverable error | RFC 9112 §6.3 |
+| CR, LF or NUL in a field value: reject, or replace with SP | RFC 9110 §5.5 |
+
+Behaviors the RFC leaves open are never C3 on their own. A recipient MAY
+accept a bare LF as a line terminator (RFC 9112 §2.2) and MAY unfold
+obs-fold, so those count only as C2, when the target and a backend frame
+the same bytes differently.
 
 ### 4.2 What is not a vulnerability (false-positive filter)
 
@@ -272,22 +289,34 @@ The evaluation is the core of the deliverable, not an afterthought.
 
 ### 7.2 Ground truth
 
-Built in weeks 1–2 from vendor advisories and NVD, for projects in §6.2:
-for each CVE, the vulnerable commit, the fix commit, the class (C1–C5) and
-a trigger. Candidates to verify include:
+`eval/ground_truth.yaml` lists each CVE with the affected versions from the
+primary source (NVD, GitHub advisory database, vendor advisory), the fix
+commit, the vulnerable commit (the fix commit's parent), the class (C1–C5),
+the RFC clause and a trigger. An entry is `reproduced` only when the trigger
+behaves differently on the vulnerable and the fixed commit, both built
+through the OSS-Fuzz toolchain; `version-verified` when the versions and
+fix are confirmed but no trigger was run yet; `unverified` otherwise. The
+class follows §4.1: a CVE whose vulnerable behavior the RFC allows is C2,
+not C3.
 
-- CVE-2023-25690: Apache httpd `mod_proxy` request splitting (C3).
-- CVE-2023-25725: HAProxy header parsing that lets headers be dropped after
-  forwarding (C3).
-- CVE-2024-53008: HAProxy forwarding malformed headers to HTTP/1.1
-  backends from HTTP/3 (C4).
-- 2025–2026 HAProxy HTTP/3 parser desynchronization advisories (C4).
-- llhttp smuggling fixes shipped through Node.js security releases (C2).
-- CVE-2023-44487 (HTTP/2 Rapid Reset) as a negative example: a DoS outside
-  the scope of §4.1, kept to check the CRS does not report it as C2–C5.
+Status on 2026-12-10, before the program (details and sources in the file):
 
-A CVE without a public vulnerable commit or a reproducible trigger is
-dropped and listed as dropped, with the reason.
+| ID | CVE | Project | Class | Status |
+|---|---|---|---|---|
+| GT-LLHTTP-01 | CVE-2022-32214 | llhttp <6.0.7 | C2 (bare LF) | reproduced |
+| GT-LLHTTP-02 | CVE-2022-32213 | llhttp <6.0.7 | C3 (TE not ending in `chunked`) | reproduced |
+| GT-LLHTTP-03 | CVE-2023-30589 | llhttp <8.1.1 | C3 (bare CR) | reproduced |
+| GT-LLHTTP-04 | CVE-2024-27982 | llhttp <9.2.1 | C2 (obs-fold) | reproduced |
+| GT-LLHTTP-05 | CVE-2022-32215 | llhttp | C2/C3 | unverified: NVD's llhttp range uses Node.js version numbers |
+| GT-LLHTTP-06 | CVE-2022-35256 | llhttp <6.0.10 | C2/C3 | unverified: the only fix in 6.0.10 does not match the CVE text |
+| GT-HTTPD-01 | CVE-2023-25690 | httpd 2.4.0–2.4.55 | C3 | version-verified |
+| GT-HAPROXY-01 | CVE-2023-25725 | haproxy <2.7.3 (and backports) | C3 | version-verified |
+| GT-HAPROXY-02 | CVE-2024-53008 | haproxy 2.6–3.0 | C4 (probable) | unverified: NVD cites release commits whose changelogs include HTTP/3 pseudo-header validation fixes; the exact fix commit is not identified |
+| NEG-01 | CVE-2023-44487 | HTTP/2 Rapid Reset | negative | kept to check the CRS does not report a DoS as C2–C5 |
+
+Weeks 1–2 extend this to at least 8 `reproduced` entries across Tier A and
+Tier B. A CVE without a public vulnerable commit or a reproducible trigger
+is dropped and listed as dropped, with the reason.
 
 ### 7.3 Experiments
 
@@ -313,7 +342,9 @@ CVE, every ablation that showed no effect, and the limits of the oracle.
 
 ### 8.1 Stack
 
-- Python 3.12, managed with `uv` (same as OSS-CRS and libCRS).
+- Python, managed with `uv`. Code that runs inside run-phase containers
+  must work on Python 3.11, the version in OSS-Fuzz's `base-runner` image;
+  host-side tooling may use newer versions.
 - Mutator and oracle in Python first; hot paths moved to a compiled helper
   only if profiling shows the fuzzer is CPU-bound in Python.
 - Reference backends: llhttp (C, built in prepare), `h11` (Python), and the
@@ -389,6 +420,14 @@ in #216.
 - Envoy support.
 
 ## 12. Timeline (12 weeks)
+
+Done before the program, as feasibility evidence only: a `crs-libfuzzer`
+baseline run on llhttp through all three OSS-CRS phases
+(`eval/e2e/2026-12-10-llhttp-crs-libfuzzer/`), and the four reproduced
+llhttp ground-truth entries with a minimal framing adapter
+(`targets/llhttp/`, `eval/ground-truth/llhttp/`). The CRS itself (mutator,
+oracle, verifier, recon, OSS-CRS packaging and the evaluation) is the work
+of the 12 weeks below.
 
 | Weeks | Work | Exit criterion |
 |---|---|---|
