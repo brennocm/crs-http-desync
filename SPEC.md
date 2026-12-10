@@ -2,7 +2,8 @@
 
 Status: draft v0.1. This is the central spec for the CRS and for the
 pull requests that will integrate it into [OSS-CRS](https://github.com/ossf/oss-crs).
-Working name: `crs-http-desync` (final name decided before the registry PR).
+Name: `crs-http-desync`, also the name of its repository and of its future
+registry entry.
 
 ## 1. Problem
 
@@ -512,7 +513,6 @@ oracle, the verifier and E1–E3 are not cut.
 
 ## 14. Open questions
 
-- Final name of the CRS.
 - Which baseline agent runs within the development budget (E2).
 - Whether the non-crash reproduction format (§9.2) should live in libCRS or
   only in docs.
