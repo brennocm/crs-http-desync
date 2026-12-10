@@ -21,9 +21,9 @@ in them matter most:
    bug only exists in the relation between two programs.
 
 Class 2 is the gap this CRS targets. It matches the open design question of
-the OSS-CRS mentorship: narrow bug-finding to one domain ("NGINX and
-proxies") and systematize the gaps of current code scanning and of
-AI-generated analysis.
+the OSS-CRS mentorship ([program description](TODO-link-to-the-mentorship-listing)):
+narrow bug-finding to one domain ("NGINX and proxies") and systematize the
+gaps of current code scanning and of AI-generated analysis.
 
 Recent advisories confirm the class is still live, including HTTP/3 parser
 desynchronization in HAProxy, origin connection reuse in Apache Traffic
@@ -92,13 +92,19 @@ accept a bare LF as a line terminator (RFC 9112 §2.2) and MAY unfold
 obs-fold, so those count only as C2, when the target and a backend frame
 the same bytes differently.
 
+Scope for the 12 weeks: C1, C2 and C3 are the core. C4 (HTTP/2 and HTTP/3
+downgrade) needs a frame-level mutator and C5 a connection-level oracle;
+both are stretch goals (§11), designed for here so the oracle and artifact
+formats do not have to change when they are added.
+
 ### 4.2 What is not a vulnerability (false-positive filter)
 
 Applied by the verifier before anything is submitted:
 
 - The target rejects the request (4xx or connection close) before
   forwarding anything. A disagreement on bytes that never reach a backend is
-  not exploitable.
+  not exploitable. For a parser target (§6.1) the equivalent rule is that
+  the target returns a parse error before completing any message.
 - The disagreement exists only against a reference backend configured in a
   way the RFC forbids, or only in a behavior the RFC explicitly leaves to
   the implementation and that both sides handle safely.
@@ -168,10 +174,12 @@ Build-phase contract: the builder compiles the target twice. First the
 project's own OSS-Fuzz harnesses (class 1, unchanged `compile`). Second the
 real server binary from the same source tree, so the run phase can start it
 as a proxy. Each target gets a small, versioned adapter
-(`targets/<project>/`) that knows how to configure and build that server as
-a reverse proxy. An unsupported project calls `libCRS skip-build-output`
-for `asan/server` and the CRS degrades to recon + class-1 fuzzing, never to
-a failed run.
+(`targets/<project>/`): for a proxy target it configures and builds the
+server as a reverse proxy; for a parser target it builds a framer, a small
+program that feeds a byte stream to the library and prints how it framed
+the stream (`targets/llhttp/framer.c` is the first one). An unsupported
+project calls `libCRS skip-build-output` for `asan/server` and the CRS
+degrades to recon + class-1 fuzzing, never to a failed run.
 
 ### 5.2 Modules
 
@@ -200,6 +208,10 @@ a failed run.
   - `lenient-a`, `lenient-b`: parsers with the leniencies real backends
     have (for example llhttp in lenient mode, a Python `h11`-based
     backend). Each logs its framing in the same format.
+  - The reference llhttp is a pinned release built in prepare, separate
+    from any llhttp built as a target. When llhttp itself is the target, it
+    is removed from the reference set, so a target is never compared
+    against a copy of itself.
 - Generates request streams with a grammar-aware mutator (HTTP/1.1
   message grammar, plus HTTP/2 frames for C4), seeded from the OSS-Fuzz
   seed corpus, recon hypotheses and a hand-written catalog of known
@@ -208,6 +220,14 @@ a failed run.
   the target forwarded, (c) how each backend framed it. Flag when request
   count, request boundaries, method/target of any framed request, or the
   set of forwarded header fields disagree.
+- **Parser targets** (§6.1) have no forwarding step. diffuzz runs the
+  target's framer and every reference parser on the same stream and
+  compares their framings directly, the way
+  `eval/ground-truth/llhttp/` already does. This covers C1–C3. A finding
+  then means "this parser frames these bytes differently from the
+  reference parsers", which is exploitable when the parser sits behind a
+  proxy that frames them the other way; the report says so and does not
+  claim a proxy-level bug.
 - Also runs the project's own harnesses with libFuzzer on the side for
   class 1, seeded with the streams that reached deep parser states.
 - Every flagged stream goes to the shared dir for the verifier. Crashes go
@@ -238,29 +258,44 @@ a failed run.
 | `report` | with every bug-candidate | tarball: `stream.bin`, `reproduce.sh`, `framing.json`, `README.md` |
 | `seed` | continuously | streams that reached new parser states |
 
-`reproduce.sh` takes the stream as `$1`, starts the target and the
-disagreeing backend, sends the stream and prints both framings. It follows
-the convention discussed in ossf/oss-crs#254 so it can become the shared
-format for non-crash reproductions (§9).
+`reproduce.sh` uses the script contract proposed in ossf/oss-crs#479 (the
+first slice of the reproduction-command request in #254, still open):
+POSIX shell, invoked as `/bin/sh reproduce.sh <testcase>`, with the
+testcase also in `TESTCASE`, the selected build in `OUT` and the harness
+in `HARNESS`. For a non-crash finding it starts the target and the
+disagreeing backend, sends the stream, prints both framings and writes
+`framing.json`. It exits non-zero when the disagreement reproduces, so the
+same script works through `libCRS run-pov --reproduce-script` once #479 is
+merged. If #479 changes before merging, this contract follows it (§9).
 
 ## 6. Targets
 
 ### 6.1 Requirements
 
-A target is supported when it is in OSS-Fuzz, its server can run as a
-reverse proxy in a container, and the CRS has an adapter for it.
+A target is supported when it is in OSS-Fuzz and the CRS has an adapter for
+it. There are two kinds:
+
+- **Proxy target**: a server that can run as a reverse proxy in a container
+  (lighttpd, nginx, haproxy, httpd, h2o). All classes apply.
+- **Parser target**: an HTTP parsing library with no proxy of its own
+  (llhttp). The adapter is a framer and the oracle compares parsers
+  directly (§5.2). C1–C3 apply; C4 and C5 need a proxy and do not.
 
 ### 6.2 Tiers
 
-| Tier | Project | OSS-Fuzz harnesses (from `build.sh`) | Why |
-|---|---|---|---|
-| A (development) | llhttp | `fuzz_parser` | Small, fast, the parser behind Node.js; used as a reference backend too |
-| A | lighttpd | `fuzz_request`, `fuzz_burl` | Small C server with request harnesses |
-| B (main) | nginx | project fuzzers under `src/fuzz` | The mentor's example; largest deployment |
-| B | haproxy | `fuzz_*` (including an h1 parser seed corpus) | Proxy-first design, recent HTTP/3 smuggling advisories |
-| B | apache-httpd | `fuzz_*` | `mod_proxy` history of smuggling |
-| B | h2o | `h2o-fuzzer-http1/2/3`, `-url` | HTTP/2 and HTTP/3 downgrade paths (C4) |
-| C (later) | envoy, nghttp2 | `nghttp2_fuzzer*` | Heavy build (envoy); nghttp2 as a C4 reference |
+| Tier | Project | Kind | OSS-Fuzz harnesses (from `build.sh`) | Why |
+|---|---|---|---|---|
+| A (development) | llhttp | parser | `fuzz_parser` | Small, fast, the parser behind Node.js; four reproduced CVEs (§7.2). A pinned release is also a reference backend (§5.2) |
+| A | lighttpd | proxy (`mod_proxy`) | `fuzz_request`, `fuzz_burl` | Small C server, first end-to-end proxy topology |
+| B (core: one of the two) | haproxy | proxy | `fuzz_*` (including an h1 parser seed corpus) | Proxy-first design, version-verified ground truth (GT-HAPROXY-01) |
+| B (core: one of the two) | nginx | proxy | project fuzzers under `src/fuzz` | The mentor's example; largest deployment |
+| B (stretch) | apache-httpd | proxy | `fuzz_*` | `mod_proxy` history of smuggling |
+| B (stretch) | h2o | proxy | `h2o-fuzzer-http1/2/3`, `-url` | HTTP/2 and HTTP/3 downgrade paths (C4) |
+| C (later) | envoy, nghttp2 | proxy, parser | `nghttp2_fuzzer*` | Heavy build (envoy); nghttp2 as a C4 reference |
+
+The core Tier B target is chosen at the end of week 6 by which one has more
+`reproduced` ground-truth entries and a working proxy adapter; the other
+becomes the first stretch target.
 
 ### 6.3 Machine constraints
 
@@ -307,27 +342,32 @@ Status on 2026-12-10, before the program (details and sources in the file):
 | GT-LLHTTP-02 | CVE-2022-32213 | llhttp <6.0.7 | C3 (TE not ending in `chunked`) | reproduced |
 | GT-LLHTTP-03 | CVE-2023-30589 | llhttp <8.1.1 | C3 (bare CR) | reproduced |
 | GT-LLHTTP-04 | CVE-2024-27982 | llhttp <9.2.1 | C2 (obs-fold) | reproduced |
-| GT-LLHTTP-05 | CVE-2022-32215 | llhttp | C2/C3 | unverified: NVD's llhttp range uses Node.js version numbers |
-| GT-LLHTTP-06 | CVE-2022-35256 | llhttp <6.0.10 | C2/C3 | unverified: the only fix in 6.0.10 does not match the CVE text |
+| GT-LLHTTP-05 | CVE-2022-32215 | llhttp | C2 (provisional) | unverified: NVD's llhttp range uses Node.js version numbers |
+| GT-LLHTTP-06 | CVE-2022-35256 | llhttp <6.0.10 | C2 (provisional) | unverified: the only fix in 6.0.10 does not match the CVE text |
 | GT-HTTPD-01 | CVE-2023-25690 | httpd 2.4.0–2.4.55 | C3 | version-verified |
 | GT-HAPROXY-01 | CVE-2023-25725 | haproxy <2.7.3 (and backports) | C3 | version-verified |
 | GT-HAPROXY-02 | CVE-2024-53008 | haproxy 2.6–3.0 | C4 (probable) | unverified: NVD cites release commits whose changelogs include HTTP/3 pseudo-header validation fixes; the exact fix commit is not identified |
 | NEG-01 | CVE-2023-44487 | HTTP/2 Rapid Reset | negative | kept to check the CRS does not report a DoS as C2–C5 |
 
-Weeks 1–2 extend this to at least 8 `reproduced` entries across Tier A and
-Tier B. A CVE without a public vulnerable commit or a reproducible trigger
+The class of an `unverified` entry is provisional and is fixed when its
+trigger is reproduced. Weeks 1–2 extend this to at least 8 `reproduced`
+entries across Tier A and Tier B. A CVE without a public vulnerable commit or a reproducible trigger
 is dropped and listed as dropped, with the reason.
 
 ### 7.3 Experiments
 
-| ID | Question | Systems | Targets | Metric |
-|---|---|---|---|---|
-| E1 | Does it find known bugs? | this CRS | vulnerable commits from §7.2 | recall, time to first finding |
-| E2 | Is it better than what exists? | this CRS vs `crs-libfuzzer` vs a baseline agent (`crs-bug-finding-claude-code` or `crs-bug-finding-codex`, whichever runs within budget) | same as E1 | recall, unique bugs, CPU-hours, LLM cost |
-| E3 | Are its reports trustworthy? | this CRS | E1 + HEAD of Tier B | precision (confirmed / submitted), FP-filter rule hit rates |
-| E4 | Which parts matter? | ablations: no recon, no differential oracle (crash-only), no verifier | Tier A + 2 Tier B | change in recall and precision |
-| E5 | Does it help an ensemble? | this CRS + `crs-libfuzzer` vs `crs-libfuzzer` alone | Tier B | class-1 coverage and bugs, with shared seeds |
-| E6 | Does it find anything new? | this CRS | HEAD of Tier B | confirmed new findings (disclosed privately, §10) |
+| ID | Scope | Question | Systems | Targets | Metric |
+|---|---|---|---|---|---|
+| E1 | core | Does it find known bugs? | this CRS | vulnerable commits from §7.2 | recall, time to first finding |
+| E2 | core | Is it better than what exists? | this CRS vs `crs-libfuzzer` vs a baseline agent (`crs-bug-finding-claude-code` or `crs-bug-finding-codex`, whichever runs within budget) | same as E1 | recall, unique bugs, CPU-hours, LLM cost |
+| E3 | core | Are its reports trustworthy? | this CRS | E1 + HEAD of the core Tier B target | precision (confirmed / submitted), FP-filter rule hit rates |
+| E4 | core | Which parts matter? | ablations: no recon, no differential oracle (crash-only), no verifier | Tier A + the core Tier B target | change in recall and precision |
+| E5 | stretch | Does it help an ensemble? | this CRS + `crs-libfuzzer` vs `crs-libfuzzer` alone | Tier B | class-1 coverage and bugs, with shared seeds |
+| E6 | stretch | Does it find anything new? | this CRS | HEAD of Tier B | confirmed new findings (disclosed privately, §10) |
+
+E6 can run alongside the core work, but its results do not gate the
+write-up: a finding still under coordinated disclosure appears there only
+as a count and a class, with details added after the fix or the deadline.
 
 E2 answers the program's requirement directly: "develop a CRS that
 finds/fixes those vulnerabilities better than a baseline agent".
@@ -343,7 +383,8 @@ CVE, every ablation that showed no effect, and the limits of the oracle.
 ### 8.1 Stack
 
 - Python, managed with `uv`. Code that runs inside run-phase containers
-  must work on Python 3.11, the version in OSS-Fuzz's `base-runner` image;
+  must work on Python 3.11 (3.11.13, compiled in OSS-Fuzz's `base-builder`
+  and copied into `base-runner`);
   host-side tooling may use newer versions.
 - Mutator and oracle in Python first; hot paths moved to a compiled helper
   only if profiling shows the fuzzer is CPU-bound in Python.
@@ -386,9 +427,12 @@ Planned as small, separate pull requests, each discussed in an issue first:
 1. **Registry entry** (`registry/<name>.yaml`, `docs/registry.md` row,
    `example/<name>/compose.yaml`) with the evidence of an end-to-end run:
    the three phase logs and the artifacts produced.
-2. **Non-crash reproduction format.** If the `reproduce.sh` + `framing.json`
-   bundle proves useful, propose it as the standard for non-crash findings
-   (the open point in #254), with docs and an example.
+2. **Non-crash reproductions on top of #479.** #479 already proposes the
+   `reproduce.sh` interface for PoVs; this CRS does not propose a competing
+   one. Once #479 lands, contribute what non-crash findings add to it: the
+   exit-code convention for "disagreement reproduced", the `framing.json`
+   schema, docs and an example from a real finding. Until then, give
+   feedback on #479 from this CRS's use case.
 3. **Framework gaps found along the way** (for example a proxy topology
    helper or multi-binary build outputs), only when the CRS actually needs
    them.
@@ -416,6 +460,10 @@ in #216.
   `apply-patch-test`, and measure where AI-generated patches for framing
   bugs fail (over-rejection that breaks valid traffic, fixes in one parser
   path but not in the HTTP/2 path).
+- C4 (HTTP/2 and HTTP/3 downgrade, with h2o as the first target) and C5
+  (backend connection reuse).
+- The second Tier B target, then apache-httpd and h2o.
+- E5 (ensemble) and E6 (new findings on HEAD).
 - `delta` mode: focus on commits that touch parser code.
 - Envoy support.
 
@@ -433,10 +481,15 @@ of the 12 weeks below.
 |---|---|---|
 | 1–2 | CVE study, ground truth frozen, proposal issue in OSS-CRS | `eval/ground_truth.yaml` with ≥ 8 verified entries |
 | 3–4 | OSS-CRS environment, Tier A adapters, empty CRS passing all three phases | logged end-to-end run on llhttp and lighttpd |
-| 5–6 | diffuzz + strict backend + oracle; verifier v1 | at least one ground-truth C2/C3 found on a vulnerable commit |
-| 7–8 | recon module; Tier B adapters (nginx, haproxy) | E1 and E3 on Tier A + 2 Tier B |
-| 9–10 | E2, E4, E5 with baselines; iterate on failures | results with ≥ 3 trials per configuration |
-| 11–12 | E6 on HEAD, write-up, registry PR | write-up published, PR opened with evidence |
+| 5–6 | diffuzz + strict backend + oracle; verifier v1; pick the core Tier B target | at least one ground-truth C2/C3 found on a vulnerable commit |
+| 7–8 | recon module; adapter for the core Tier B target | E1 and E3 on Tier A + the core Tier B target |
+| 9–10 | E2 and E4 with baselines; iterate on failures | results with ≥ 3 trials per configuration |
+| 11–12 | write-up, registry PR; stretch goals (§11) only if the core is done | write-up published, PR opened with evidence |
+
+The core deliverable is C1–C3 on llhttp, lighttpd and one Tier B target,
+with E1–E4. If a phase slips, stretch goals are dropped first, then the
+recon module (the CRS works without it and E4 measures what it adds); the
+oracle, the verifier and E1–E3 are not cut.
 
 ## 13. Risks
 
@@ -448,6 +501,8 @@ of the 12 weeks below.
 | Ground-truth CVEs not reproducible | Drop and document; the list is frozen with reasons before the runs |
 | Machine too small for Tier B | Reduced compose; cloud VM runbook |
 | LLM cost | `llm_budget` per run, recon is optional in ablations, and the core oracle uses no LLM |
+| #479 changes its script contract or is not merged | `reproduce.sh` follows the merged contract; until then it also runs standalone, so reports do not depend on #479 |
+| Scope too large for 12 weeks | Core and stretch split in §4.1, §6.2, §7.3 and §12; stretch goals are cut first |
 
 ## 14. Open questions
 
