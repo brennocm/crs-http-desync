@@ -77,3 +77,7 @@ Everything runs in local containers against locally built targets; the CRS
 never sends traffic outside them. Vulnerabilities found in third-party
 projects are reported privately through each project's security policy and
 are not published here before a fix or the disclosure deadline.
+
+## License
+
+[MIT](LICENSE)
