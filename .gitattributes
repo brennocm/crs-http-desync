@@ -1,0 +1,3 @@
+# Trigger streams depend on exact CR/LF bytes; never convert line endings.
+*.bin binary
+*.sh text eol=lf

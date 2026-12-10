@@ -10,8 +10,8 @@ Tier A target llhttp.
 |---|---|
 | OSS-CRS | `ossf/oss-crs` @ `39592dc` |
 | OSS-Fuzz | `google/oss-fuzz` @ `0fe414f` (2026-12-09), project `llhttp` |
-| Target | llhttp `main` HEAD (shallow clone by the OSS-Fuzz Dockerfile), sanitizer `address` |
-| CRS | `crs-libfuzzer` from the registry (`Team-Atlanta/crs-libfuzzer`, `main`) |
+| Target | llhttp `063632a` (2026-12-07; `main` HEAD shallow-cloned by the OSS-Fuzz Dockerfile, read back from the builder image), sanitizer `address` |
+| CRS | `crs-libfuzzer` from the registry (`Team-Atlanta/crs-libfuzzer` @ `dd60bdb`, 2026-07-30) |
 | Harness | `fuzz_parser` |
 | Host | 4 CPUs, ~16 GB for Docker (Docker Desktop, WSL2 backend), Docker 29.2.1 |
 | Compose | [`compose.yaml`](compose.yaml): infra on core `0` with 2G, CRS on cores `1-3` with 8G |
@@ -71,6 +71,8 @@ From [03-run-docker-stats.txt](03-run-docker-stats.txt), sampled every minute (1
 - The run ends with exit 124 and "Error (Run CRSs!): Timed out" when `--timeout` expires. For a
   time-boxed campaign this is the expected end.
 - Local paths in the logs were replaced with `<lab>/` and `~/`.
+- To rerun on the same llhttp commit instead of whatever `main` is at prepare time, pass
+  `--target-source-path <llhttp checkout at 063632a>` to `build-target` and `run`.
 
 ## Reproduce
 

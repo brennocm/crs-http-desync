@@ -33,3 +33,6 @@ CLAUDE.md
 .DS_Store
 Thumbs.db
 notes/
+
+# ground-truth build outputs (rebuilt by repro.sh)
+eval/ground-truth/*/out/bin/

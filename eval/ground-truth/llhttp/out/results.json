@@ -1,0 +1,302 @@
+[
+  {
+    "case": "GT-LLHTTP-01",
+    "cve": "CVE-2022-32214",
+    "build": "vuln-4b9b57d",
+    "commit": "75b4512",
+    "stream": "cve-2022-32214.bin",
+    "framing": {
+      "messages": [
+        {
+          "method": "GET",
+          "target": "/",
+          "body_len": 23,
+          "chunked": false
+        },
+        {
+          "method": "GET",
+          "target": "/admin",
+          "body_len": 0,
+          "chunked": false
+        }
+      ],
+      "error": null,
+      "error_offset": null,
+      "truncated": false
+    }
+  },
+  {
+    "case": "GT-LLHTTP-01",
+    "cve": "CVE-2022-32214",
+    "build": "fixed-4b9b57d",
+    "commit": "4b9b57d",
+    "stream": "cve-2022-32214.bin",
+    "framing": {
+      "messages": [],
+      "error": "HPE_CR_EXPECTED",
+      "error_offset": 42,
+      "truncated": false
+    }
+  },
+  {
+    "case": "GT-LLHTTP-01",
+    "cve": "CVE-2022-32214",
+    "build": "head",
+    "commit": "063632a",
+    "stream": "cve-2022-32214.bin",
+    "framing": {
+      "messages": [],
+      "error": "HPE_CR_EXPECTED",
+      "error_offset": 41,
+      "truncated": false
+    }
+  },
+  {
+    "case": "GT-LLHTTP-02",
+    "cve": "CVE-2022-32213",
+    "build": "vuln-4b9b57d",
+    "commit": "75b4512",
+    "stream": "cve-2022-32213.bin",
+    "framing": {
+      "messages": [
+        {
+          "method": "POST",
+          "target": "/post_identity_body_world?q=search#hey",
+          "body_len": 5,
+          "chunked": true
+        }
+      ],
+      "error": null,
+      "error_offset": null,
+      "truncated": false
+    }
+  },
+  {
+    "case": "GT-LLHTTP-02",
+    "cve": "CVE-2022-32213",
+    "build": "fixed-4b9b57d",
+    "commit": "4b9b57d",
+    "stream": "cve-2022-32213.bin",
+    "framing": {
+      "messages": [],
+      "error": "HPE_INVALID_TRANSFER_ENCODING",
+      "error_offset": 104,
+      "truncated": false
+    }
+  },
+  {
+    "case": "GT-LLHTTP-02",
+    "cve": "CVE-2022-32213",
+    "build": "head",
+    "commit": "063632a",
+    "stream": "cve-2022-32213.bin",
+    "framing": {
+      "messages": [],
+      "error": "HPE_INVALID_TRANSFER_ENCODING",
+      "error_offset": 104,
+      "truncated": false
+    }
+  },
+  {
+    "case": "GT-LLHTTP-03",
+    "cve": "CVE-2023-30589",
+    "build": "vuln-7e18596",
+    "commit": "b5f822a",
+    "stream": "cve-2023-30589.bin",
+    "framing": {
+      "messages": [
+        {
+          "method": "POST",
+          "target": "/",
+          "body_len": 0,
+          "chunked": false
+        }
+      ],
+      "error": null,
+      "error_offset": null,
+      "truncated": false
+    }
+  },
+  {
+    "case": "GT-LLHTTP-03",
+    "cve": "CVE-2023-30589",
+    "build": "fixed-7e18596",
+    "commit": "7e18596",
+    "stream": "cve-2023-30589.bin",
+    "framing": {
+      "messages": [],
+      "error": "HPE_STRICT",
+      "error_offset": 61,
+      "truncated": false
+    }
+  },
+  {
+    "case": "GT-LLHTTP-03",
+    "cve": "CVE-2023-30589",
+    "build": "head",
+    "commit": "063632a",
+    "stream": "cve-2023-30589.bin",
+    "framing": {
+      "messages": [],
+      "error": "HPE_STRICT",
+      "error_offset": 61,
+      "truncated": false
+    }
+  },
+  {
+    "case": "GT-LLHTTP-04",
+    "cve": "CVE-2024-27982",
+    "build": "vuln-8f45024",
+    "commit": "763a417",
+    "stream": "cve-2024-27982.bin",
+    "framing": {
+      "messages": [
+        {
+          "method": "GET",
+          "target": "/",
+          "body_len": 0,
+          "chunked": false
+        },
+        {
+          "method": "GET",
+          "target": "/bye",
+          "body_len": 0,
+          "chunked": false
+        }
+      ],
+      "error": null,
+      "error_offset": null,
+      "truncated": false
+    }
+  },
+  {
+    "case": "GT-LLHTTP-04",
+    "cve": "CVE-2024-27982",
+    "build": "fixed-8f45024",
+    "commit": "8f45024",
+    "stream": "cve-2024-27982.bin",
+    "framing": {
+      "messages": [],
+      "error": "HPE_INVALID_HEADER_TOKEN",
+      "error_offset": 43,
+      "truncated": false
+    }
+  },
+  {
+    "case": "GT-LLHTTP-04",
+    "cve": "CVE-2024-27982",
+    "build": "head",
+    "commit": "063632a",
+    "stream": "cve-2024-27982.bin",
+    "framing": {
+      "messages": [],
+      "error": "HPE_INVALID_HEADER_TOKEN",
+      "error_offset": 43,
+      "truncated": false
+    }
+  },
+  {
+    "case": "CONTROL",
+    "cve": "-",
+    "build": "head",
+    "commit": "063632a",
+    "stream": "control.bin",
+    "framing": {
+      "messages": [
+        {
+          "method": "POST",
+          "target": "/a",
+          "body_len": 5,
+          "chunked": false
+        },
+        {
+          "method": "GET",
+          "target": "/b",
+          "body_len": 3,
+          "chunked": true
+        }
+      ],
+      "error": null,
+      "error_offset": null,
+      "truncated": false
+    }
+  },
+  {
+    "case": "CONTROL",
+    "cve": "-",
+    "build": "vuln-4b9b57d",
+    "commit": "75b4512",
+    "stream": "control.bin",
+    "framing": {
+      "messages": [
+        {
+          "method": "POST",
+          "target": "/a",
+          "body_len": 5,
+          "chunked": false
+        },
+        {
+          "method": "GET",
+          "target": "/b",
+          "body_len": 3,
+          "chunked": true
+        }
+      ],
+      "error": null,
+      "error_offset": null,
+      "truncated": false
+    }
+  },
+  {
+    "case": "CONTROL",
+    "cve": "-",
+    "build": "vuln-7e18596",
+    "commit": "b5f822a",
+    "stream": "control.bin",
+    "framing": {
+      "messages": [
+        {
+          "method": "POST",
+          "target": "/a",
+          "body_len": 5,
+          "chunked": false
+        },
+        {
+          "method": "GET",
+          "target": "/b",
+          "body_len": 3,
+          "chunked": true
+        }
+      ],
+      "error": null,
+      "error_offset": null,
+      "truncated": false
+    }
+  },
+  {
+    "case": "CONTROL",
+    "cve": "-",
+    "build": "vuln-8f45024",
+    "commit": "763a417",
+    "stream": "control.bin",
+    "framing": {
+      "messages": [
+        {
+          "method": "POST",
+          "target": "/a",
+          "body_len": 5,
+          "chunked": false
+        },
+        {
+          "method": "GET",
+          "target": "/b",
+          "body_len": 3,
+          "chunked": true
+        }
+      ],
+      "error": null,
+      "error_offset": null,
+      "truncated": false
+    }
+  }
+]

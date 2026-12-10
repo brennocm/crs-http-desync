@@ -1,0 +1,146 @@
+# Ground truth for the evaluation (SPEC §7.2). Frozen before any comparative run.
+#
+# status:
+#   reproduced        trigger behaves differently on vuln_commit and fix_commit,
+#                     both built with the OSS-Fuzz toolchain (eval/ground-truth/<project>/)
+#   version-verified  affected versions and fix confirmed in primary sources; no trigger run
+#   unverified        a primary source is missing, wrong or ambiguous (see notes)
+# vuln_commit is the parent of fix_commit on the same branch.
+# Class follows SPEC §4.1: a vulnerable behavior the RFC allows is C2, not C3.
+version: 1
+frozen: 2026-12-10
+
+entries:
+  - id: GT-LLHTTP-01
+    cve: CVE-2022-32214
+    project: llhttp
+    summary: LF without CR accepted as the end of a header line
+    affected: "<2.1.5, >=6.0.0 <6.0.7"
+    affected_source: NVD CPE (llhttp), GHSA-q5vx-44v4-gch4
+    fix_commit: 4b9b57d     # "Chunked transfer encoding (#161)", first tag v6.0.7
+    fix_commit_2x: cc6b967  # "Strict transfer encoding 2.1 (#162)", tag v2.1.5
+    vuln_commit: 75b4512
+    class: C2
+    rfc_clause: "RFC 9112 §2.2 (a recipient MAY accept bare LF)"
+    note: >-
+      Allowed by the RFC on its own; exploitable when a front-end does not treat
+      LF as a terminator and forwards the line, so the backend sees a second request.
+    trigger: eval/ground-truth/llhttp/streams/cve-2022-32214.bin
+    expected:
+      vuln: two requests, the second is GET /admin
+      fixed: HPE_CR_EXPECTED
+    status: reproduced
+
+  - id: GT-LLHTTP-02
+    cve: CVE-2022-32213
+    project: llhttp
+    summary: "Transfer-Encoding: chunkedchunked parsed as chunked"
+    affected: "<2.1.5, >=6.0.0 <6.0.7"
+    affected_source: NVD CPE (llhttp), GHSA-5689-v88g-g6rv
+    fix_commit: 4b9b57d
+    fix_commit_2x: cc6b967
+    vuln_commit: 75b4512
+    class: C3
+    rfc_clause: "RFC 9112 §6.3 (TE in a request without final chunked: MUST respond 400)"
+    trigger: eval/ground-truth/llhttp/streams/cve-2022-32213.bin
+    expected:
+      vuln: one request with a chunked body of 5 bytes
+      fixed: HPE_INVALID_TRANSFER_ENCODING
+    status: reproduced
+
+  - id: GT-LLHTTP-03
+    cve: CVE-2023-30589
+    project: llhttp
+    summary: CR without LF accepted as the end of an empty header value
+    affected: "<8.1.1 (backport in 6.0.11)"
+    affected_source: GHSA-cggh-pq45-6h9x (NVD lists only Node.js CPEs)
+    fix_commit: 7e18596     # "fix: Do not allow empty header separated by CR (#227)", tag v8.1.1
+    fix_commit_6x: 94a8e7e  # same fix (#228), tag v6.0.11
+    vuln_commit: b5f822a
+    class: C3
+    rfc_clause: "RFC 9112 §2.2 (bare CR: MUST treat as invalid or replace with SP)"
+    trigger: eval/ground-truth/llhttp/streams/cve-2023-30589.bin
+    expected:
+      vuln: one request; Transfer-Encoding hidden as header "ransfer-Encoding", body ignored
+      fixed: HPE_STRICT at offset 61, as in the upstream test
+    status: reproduced
+
+  - id: GT-LLHTTP-04
+    cve: CVE-2024-27982
+    project: llhttp
+    summary: header line starting with a space (" Content-Length") folded into the previous value
+    affected: "<9.2.1 (inferred from the fix commit's first tag)"
+    affected_source: >-
+      NVD has no CPE; mapped by the fix commit, whose test is the CVE's trigger
+      (space before Content-Length). Not listed in the GitHub advisory database for llhttp.
+    fix_commit: 8f45024     # "fix: Do not allow OBS fold in headers by default (#348)", tag v9.2.1
+    vuln_commit: 763a417
+    class: C2
+    rfc_clause: "RFC 9112 §5.2 (a server MAY replace obs-fold with SP)"
+    note: >-
+      Unfolding is allowed; exploitable against a front-end that reads the line as a
+      Content-Length header and forwards a body the backend does not consume.
+    trigger: eval/ground-truth/llhttp/streams/cve-2024-27982.bin
+    expected:
+      vuln: two requests (GET /, GET /bye), Content-Length ignored
+      fixed: HPE_INVALID_HEADER_TOKEN
+    status: reproduced
+
+  - id: GT-LLHTTP-05
+    cve: CVE-2022-32215
+    project: llhttp
+    summary: multi-line Transfer-Encoding handled incorrectly
+    affected: unknown for llhttp
+    affected_source: >-
+      NVD's llhttp CPE ranges (14.0.0-14.20.1, 16.0.0-16.17.1, 18.0.0-18.9.1) are
+      Node.js version numbers, not llhttp versions.
+    class: C2
+    status: unverified
+
+  - id: GT-LLHTTP-06
+    cve: CVE-2022-35256
+    project: llhttp
+    summary: header fields not terminated with CRLF
+    affected: "<6.0.10 (NVD CPE)"
+    affected_source: NVD
+    candidate_fix_commit: f49fbf5  # "Disable chunked on obs (#196)", the only change in v6.0.10
+    class: C2
+    status: unverified
+    note: The only fix in v6.0.10 is about obs-fold with chunked and does not match the CVE text.
+
+  - id: GT-HTTPD-01
+    cve: CVE-2023-25690
+    project: apache-httpd
+    summary: mod_proxy request splitting with RewriteRule/ProxyPassMatch
+    affected: ">=2.4.0 <=2.4.55"
+    affected_source: NVD CPE, httpd vulnerabilities_24 page
+    class: C3
+    status: version-verified
+
+  - id: GT-HAPROXY-01
+    cve: CVE-2023-25725
+    project: haproxy
+    summary: empty header field names accepted, truncating the header list
+    affected: "<2.0.31, 2.1-2.2.29, 2.3-2.4.22, 2.5-2.5.12, 2.6-2.6.9, 2.7-2.7.3"
+    affected_source: NVD CPE
+    fix_commit: a0e561a  # haproxy-2.7 "BUG/CRITICAL: http: properly reject empty http header field names"
+    class: C3
+    status: version-verified
+
+  - id: GT-HAPROXY-02
+    cve: CVE-2024-53008
+    project: haproxy
+    summary: inconsistent request interpretation allowing ACL bypass
+    affected: "fixed in 2.6.19 and the matching 2.8, 2.9 and 3.0.3 releases"
+    affected_source: >-
+      NVD (no CPE) cites release commits only; the 2.6.19 changelog includes
+      "h3: ensure the :method/:scheme pseudo header is totally valid".
+    class: C4
+    status: unverified
+    note: Class C4 is probable, not confirmed; the exact fix commit is not identified.
+
+negative:
+  - id: NEG-01
+    cve: CVE-2023-44487
+    summary: HTTP/2 Rapid Reset (DoS)
+    reason: outside SPEC §4.1; the CRS must not report it as C2-C5
